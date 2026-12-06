@@ -73,7 +73,7 @@ h1 em{font-style:normal;color:var(--accent)}
 .sub{color:#cbd5e1;margin-top:8px;font-size:17px}
 main{padding:30px 0 60px}
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin-bottom:26px}
-.sold{position:relative}.sold-sticker{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-18deg);background:#f97316;color:#fff;font-weight:900;font-size:clamp(22px,6vw,42px);letter-spacing:.14em;text-transform:uppercase;padding:8px 46px;border:3px solid #fff;box-shadow:0 6px 22px rgba(0,0,0,.35);white-space:nowrap;pointer-events:none;border-radius:4px;z-index:3}.gal .sold{aspect-ratio:16/10;max-height:560px}.card .sold{aspect-ratio:16/10}.sold img{filter:grayscale(.45) brightness(.82)}.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:#e2e8f0}
+.sold{position:relative}.sold-sticker{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-18deg);background:#f97316;color:#fff;font-weight:900;font-size:clamp(22px,6vw,42px);letter-spacing:.14em;text-transform:uppercase;padding:8px 46px;border:3px solid #fff;box-shadow:0 6px 22px rgba(0,0,0,.35);white-space:nowrap;pointer-events:none;border-radius:4px;z-index:3}.gal .sold{aspect-ratio:16/10;max-height:560px}.card .sold{aspect-ratio:16/10}.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:#e2e8f0}
 .gal img:first-child{grid-column:1/-1;aspect-ratio:16/10;max-height:560px}
 .price{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:40px;color:var(--accent);line-height:1}
 .price small{display:block;font-family:'Barlow',sans-serif;font-weight:400;font-size:14px;color:var(--mut);margin-top:6px}

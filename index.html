@@ -203,8 +203,7 @@
       position:fixed;
       top:0; left:0; right:0; bottom:0;
       z-index:999;
-      background:rgba(10,22,40,0.6);
-      backdrop-filter:blur(4px);
+      background:rgba(10,22,40,0.5);
     }
     .mobile-menu.open { display:block; animation:fadeIn 0.2s ease; }
     @keyframes fadeIn { from{opacity:0} to{opacity:1} }
@@ -438,8 +437,7 @@
 
     /* VERKOCHT-sticker */
     .sold-sticker{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-18deg);z-index:5;background:#f97316;color:#fff;font-weight:900;font-size:clamp(22px,5vw,40px);letter-spacing:.14em;text-transform:uppercase;padding:8px 46px;border:3px solid #fff;box-shadow:0 6px 22px rgba(0,0,0,.35);white-space:nowrap;pointer-events:none;border-radius:4px}
-    .truck-card.sold .truck-img img,.pg-main.sold .pg-photo{filter:grayscale(.45) brightness(.82)}
-    .truck-card.sold .truck-price-badge{background:#64748b}
+        .truck-card.sold .truck-price-badge{background:#64748b}
     .truck-img { aspect-ratio:4/3; background:var(--navy); position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center; }
     .truck-img-placeholder { font-size:80px; opacity:0.2; }
     .truck-price-badge { position:absolute; bottom:12px; right:12px; background:var(--navy); color:var(--white); font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:20px; padding:6px 14px; border-radius:3px; border-left:3px solid var(--accent); }
@@ -607,6 +605,8 @@
     /* REVEAL */
     .reveal { opacity:0; transform:translateY(32px); transition:opacity 0.6s ease,transform 0.6s ease; }
     .reveal.visible { opacity:1; transform:none; }
+    /* Helder blijven: geen fade/vervaging bij scrollen */
+    .reveal, .reveal.visible { opacity:1 !important; transform:none !important; transition:none !important; }
     .reveal-delay-1 { transition-delay:0.1s; }
     .reveal-delay-2 { transition-delay:0.2s; }
     .reveal-delay-3 { transition-delay:0.3s; }
