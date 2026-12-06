@@ -1336,11 +1336,11 @@
 <section id="reviews" class="section section-gray">
   <div class="container">
     <div class="why-head reveal">
-      <span class="badge">Klantervaringen</span>
-      <h2 class="section-title" style="color:var(--navy)">Wat klanten over ons zeggen</h2>
+      <span class="badge" data-i18n="revBadge">Klantervaringen</span>
+      <h2 class="section-title" style="color:var(--navy)" data-i18n="revTitle">Wat klanten over ons zeggen</h2>
     </div>
     <div class="rev-grid reveal reveal-delay-1"><figure class="rev-card"><div class="rev-stars" role="img" aria-label="5 van 5 sterren">★★★★★</div><blockquote>“Fijne zaak. Bij aankomst kopje koffie en een mooie deal gesloten.”</blockquote><figcaption><cite>Naus &amp; Naus</cite></figcaption></figure><figure class="rev-card"><div class="rev-stars" role="img" aria-label="5 van 5 sterren">★★★★★</div><blockquote>“Top service en een mooie en goede Toyota gekocht. Bedankt voor alles.”</blockquote><figcaption><cite>Erwin Gelissen</cite></figcaption></figure><figure class="rev-card"><div class="rev-stars" role="img" aria-label="5 van 5 sterren">★★★★★</div><blockquote>“Keurige heftruck, scherpe prijs.”</blockquote><figcaption><cite>L.J. de Greeuw</cite></figcaption></figure></div>
-    <p class="rev-more"><a class="btn btn-primary" style="display:inline-block" href="https://maps.app.goo.gl/Mq6roGmAHBvUaLQg9" target="_blank" rel="noopener">Meer reviews op Google</a></p>
+    <p class="rev-more"><a class="btn btn-primary" style="display:inline-block" href="https://maps.app.goo.gl/Mq6roGmAHBvUaLQg9" target="_blank" rel="noopener" data-i18n="revMore">Meer reviews op Google</a></p>
   </div>
 </section>
 
@@ -1357,7 +1357,7 @@
       <details class="faq-item"><summary data-i18n="faqQ3">Kan ik een heftruck eerst komen bekijken?</summary><div class="faq-a" data-i18n="faqA3">Ja, bezichtigen kan op afspraak in Wieringerwerf. Neem even contact op, dan plannen we een moment in zodat u de machine in het echt kunt zien.</div></details>
       <details class="faq-item"><summary data-i18n="faqQ4">Verzorgen jullie ook transport en levering?</summary><div class="faq-a" data-i18n="faqA4">Transport is in overleg mogelijk door heel Nederland. We bespreken de snelste en voordeligste optie voor uw locatie.</div></details>
     </div>
-    <p style="text-align:center;margin-top:24px"><a href="faq.html" class="btn btn-primary" style="display:inline-block">Veelgestelde vragen →</a></p>
+    <p style="text-align:center;margin-top:24px"><a href="faq.html" class="btn btn-primary" style="display:inline-block" data-i18n="faqBtn">Veelgestelde vragen →</a></p>
   </div>
 </section>
 
@@ -1403,7 +1403,7 @@
         <div class="contact-btns">
           <a href="https://wa.me/31629061612" class="btn whatsapp-btn">
             <span>💬</span>
-            <span class="wa-text">Stuur ons een bericht op WhatsApp</span>
+            <span class="wa-text" data-i18n="waText">Stuur ons een bericht op WhatsApp</span>
           </a>
           <button class="btn btn-ghost" onclick="openShowroomModal()">📅 <span data-i18n="showroomCta">Plan showroombezoek</span></button>
         </div>
@@ -1482,12 +1482,12 @@
           <li><a href="#home" data-i18n="navHome">Home</a></li>
           <li><a href="#voorraad" data-i18n="navStock">Voorraad</a></li>
           <li><a href="#faq" data-i18n="faqBadge">FAQ</a></li>
-          <li><a href="voorraad.html">Voorraad-overzicht</a></li>
-          <li><a href="gebruikte-heftruck-kopen.html">Gebruikte heftruck kopen</a></li>
+          <li><a href="voorraad.html" data-i18n="ftStock">Voorraad-overzicht</a></li>
+          <li><a href="gebruikte-heftruck-kopen.html" data-i18n="ftBuy">Gebruikte heftruck kopen</a></li>
           <li><a href="heftruck-verkopen-inruilen.html">Verkopen of inruilen</a></li>
-          <li><a href="heftruck-huren.html">Heftruck huren</a></li>
-          <li><a href="heftruckdealer-noord-holland.html">Dealer Noord-Holland</a></li>
-          <li><a href="faq.html">Kennisbank</a></li>
+          <li><a href="heftruck-huren.html" data-i18n="svcRent">Heftruck huren</a></li>
+          <li><a href="heftruckdealer-noord-holland.html" data-i18n="ftDealer">Dealer Noord-Holland</a></li>
+          <li><a href="faq.html" data-i18n="navBlog">Kennisbank</a></li>
           <li><a href="#contact" data-i18n="navContact">Contact</a></li>
         </ul>
       </div>
@@ -2834,6 +2834,49 @@ const croContact = {
 };
 Object.keys(croContact).forEach(function(l){ t[l] = Object.assign(t[l] || {}, croContact[l]); });
 
+// ── Aanvullende vertalingen: reviews, knoppen, footer, prijs, FAQ/contact voor fr/es/it/ro/ru ──
+const croNew = {
+  nl:{revBadge:'Klantervaringen',revTitle:'Wat klanten over ons zeggen',revMore:'Meer reviews op Google',faqBtn:'Veelgestelde vragen →',waText:'Stuur ons een bericht op WhatsApp',ftStock:'Voorraad-overzicht',ftBuy:'Gebruikte heftruck kopen',ftDealer:'Dealer Noord-Holland',priceOnReq:'Prijs op aanvraag'},
+  en:{revBadge:'Customer experiences',revTitle:'What customers say about us',revMore:'More reviews on Google',faqBtn:'Frequently asked questions →',waText:'Send us a message on WhatsApp',ftStock:'Stock overview',ftBuy:'Buy a used forklift',ftDealer:'Dealer in North Holland',priceOnReq:'Price on request'},
+  de:{revBadge:'Kundenerfahrungen',revTitle:'Das sagen unsere Kunden',revMore:'Mehr Bewertungen auf Google',faqBtn:'Häufig gestellte Fragen →',waText:'Schreiben Sie uns per WhatsApp',ftStock:'Bestandsübersicht',ftBuy:'Gebrauchten Gabelstapler kaufen',ftDealer:'Händler in Nordholland',priceOnReq:'Preis auf Anfrage'},
+  fr:{revBadge:'Avis clients',revTitle:'Ce que disent nos clients',revMore:'Plus d’avis sur Google',faqBtn:'Questions fréquentes →',waText:'Envoyez-nous un message sur WhatsApp',ftStock:'Aperçu du stock',ftBuy:'Acheter un chariot d’occasion',ftDealer:'Revendeur en Hollande-Septentrionale',priceOnReq:'Prix sur demande',
+    faqQ1:'Combien coûte un chariot élévateur ?',faqA1:'Le prix d’un chariot élévateur varie selon la machine et dépend de la marque, de l’année de construction, du type d’entraînement, de la capacité de levage, de la hauteur de levée et du nombre d’heures de fonctionnement. Il n’y a donc pas de prix fixe. Vous voulez connaître le prix d’un chariot précis ? Appelez-nous ou écrivez-nous — nous vous donnons rapidement un prix honnête et des conseils personnalisés.',
+    faqQ2:'Puis-je faire reprendre mon ancien chariot ?',faqA2:'Bien sûr. Nous rachetons des chariots élévateurs et reprenons volontiers votre machine actuelle. Envoyez-nous les détails via WhatsApp ou le formulaire de contact pour une estimation de prix équitable.',
+    faqQ3:'Puis-je d’abord venir voir un chariot ?',faqA3:'Oui, la visite est possible sur rendez-vous à Wieringerwerf. Contactez-nous et nous fixerons un moment pour que vous puissiez voir la machine en personne.',
+    faqQ4:'Organisez-vous le transport et la livraison ?',faqA4:'Le transport peut être organisé dans tous les Pays-Bas. Nous discutons de l’option la plus rapide et la plus avantageuse pour votre lieu.',
+    contactInvite:'Comment pouvons-nous vous aider ? Choisissez ci-dessous et laissez vos coordonnées — pour acheter, louer, faire contrôler, vendre ou faire reprendre un chariot. Nous répondons toujours rapidement et personnellement.',
+    intKopen:'Acheter un chariot',intHuren:'Louer un chariot',intKeuren:'Faire contrôler un chariot',intVerkopen:'Vendre un chariot',intInruilen:'Faire reprendre un chariot'},
+  es:{revBadge:'Opiniones de clientes',revTitle:'Lo que dicen nuestros clientes',revMore:'Más reseñas en Google',faqBtn:'Preguntas frecuentes →',waText:'Envíenos un mensaje por WhatsApp',ftStock:'Resumen del stock',ftBuy:'Comprar carretilla de ocasión',ftDealer:'Distribuidor en Holanda Septentrional',priceOnReq:'Precio a consultar',
+    faqQ1:'¿Cuánto cuesta una carretilla elevadora?',faqA1:'El precio de una carretilla elevadora varía según la máquina y depende de la marca, el año de fabricación, el tipo de accionamiento, la capacidad de elevación, la altura de elevación y las horas de funcionamiento. Por eso no hay un precio fijo. ¿Quiere saber cuánto cuesta una carretilla concreta? Llámenos o escríbanos — le daremos rápidamente un precio justo y asesoramiento personal.',
+    faqQ2:'¿Puedo entregar mi carretilla antigua como parte de pago?',faqA2:'Por supuesto. Compramos carretillas elevadoras y aceptamos con gusto su máquina actual como parte de pago. Envíenos los datos por WhatsApp o mediante el formulario de contacto para una indicación de precio justa.',
+    faqQ3:'¿Puedo ir a ver una carretilla antes?',faqA3:'Sí, se puede visitar con cita previa en Wieringerwerf. Póngase en contacto con nosotros y fijaremos un momento para que vea la máquina en persona.',
+    faqQ4:'¿Se encargan del transporte y la entrega?',faqA4:'El transporte se puede organizar por todos los Países Bajos. Hablaremos de la opción más rápida y económica para su ubicación.',
+    contactInvite:'¿En qué podemos ayudarle? Elija abajo y deje sus datos — para comprar, alquilar, inspeccionar, vender o dar en parte de pago una carretilla. Siempre respondemos rápido y de forma personal.',
+    intKopen:'Comprar carretilla',intHuren:'Alquilar carretilla',intKeuren:'Inspeccionar carretilla',intVerkopen:'Vender carretilla',intInruilen:'Dar carretilla en parte de pago'},
+  it:{revBadge:'Esperienze dei clienti',revTitle:'Cosa dicono di noi i clienti',revMore:'Altre recensioni su Google',faqBtn:'Domande frequenti →',waText:'Scrivici su WhatsApp',ftStock:'Panoramica del magazzino',ftBuy:'Acquistare un carrello usato',ftDealer:'Rivenditore in Olanda Settentrionale',priceOnReq:'Prezzo su richiesta',
+    faqQ1:'Quanto costa un carrello elevatore?',faqA1:'Il prezzo di un carrello elevatore varia da macchina a macchina e dipende da marca, anno di costruzione, tipo di alimentazione, capacità di sollevamento, altezza di sollevamento e ore di lavoro. Non esiste quindi un prezzo fisso. Vuoi sapere quanto costa un carrello specifico? Chiamaci o scrivici — ti daremo rapidamente un prezzo onesto e una consulenza personale.',
+    faqQ2:'Posso dare in permuta il mio vecchio carrello?',faqA2:'Certamente. Acquistiamo carrelli elevatori e ritiriamo volentieri la tua macchina attuale in permuta. Inviaci i dettagli via WhatsApp o tramite il modulo di contatto per una valutazione equa.',
+    faqQ3:'Posso prima venire a vedere un carrello?',faqA3:'Sì, la visita è possibile su appuntamento a Wieringerwerf. Contattaci e fisseremo un momento per farti vedere la macchina di persona.',
+    faqQ4:'Organizzate trasporto e consegna?',faqA4:'Il trasporto può essere organizzato in tutti i Paesi Bassi. Valuteremo insieme l’opzione più rapida ed economica per la tua località.',
+    contactInvite:'Come possiamo aiutarti? Scegli qui sotto e lascia i tuoi dati — per acquistare, noleggiare, far ispezionare, vendere o dare in permuta un carrello. Rispondiamo sempre in modo rapido e personale.',
+    intKopen:'Acquistare un carrello',intHuren:'Noleggiare un carrello',intKeuren:'Ispezionare un carrello',intVerkopen:'Vendere un carrello',intInruilen:'Dare in permuta un carrello'},
+  ro:{revBadge:'Experiențele clienților',revTitle:'Ce spun clienții despre noi',revMore:'Mai multe recenzii pe Google',faqBtn:'Întrebări frecvente →',waText:'Trimiteți-ne un mesaj pe WhatsApp',ftStock:'Prezentare stoc',ftBuy:'Cumpără stivuitor second-hand',ftDealer:'Dealer în Olanda de Nord',priceOnReq:'Preț la cerere',
+    faqQ1:'Cât costă un stivuitor?',faqA1:'Prețul unui stivuitor diferă de la o mașină la alta și depinde de marcă, anul fabricației, tipul de acționare, capacitatea de ridicare, înălțimea de ridicare și numărul de ore de funcționare. Prin urmare, nu există un preț fix. Doriți să aflați cât costă un anumit stivuitor? Sunați-ne sau scrieți-ne — vă oferim rapid un preț corect și consiliere personalizată.',
+    faqQ2:'Pot da stivuitorul meu vechi la schimb?',faqA2:'Desigur. Cumpărăm stivuitoare și preluăm cu plăcere mașina dvs. actuală la schimb. Trimiteți-ne detaliile prin WhatsApp sau formularul de contact pentru o estimare corectă a prețului.',
+    faqQ3:'Pot veni mai întâi să văd un stivuitor?',faqA3:'Da, vizionarea este posibilă pe bază de programare la Wieringerwerf. Contactați-ne și stabilim un moment în care puteți vedea mașina personal.',
+    faqQ4:'Organizați transportul și livrarea?',faqA4:'Transportul poate fi organizat în toată Olanda. Vom discuta cea mai rapidă și mai avantajoasă variantă pentru locația dvs.',
+    contactInvite:'Cu ce vă putem ajuta? Alegeți mai jos și lăsați-vă datele — pentru cumpărarea, închirierea, inspecția, vânzarea sau schimbul unui stivuitor. Răspundem întotdeauna rapid și personal.',
+    intKopen:'Cumpără stivuitor',intHuren:'Închiriază stivuitor',intKeuren:'Inspectează stivuitor',intVerkopen:'Vinde stivuitor',intInruilen:'Schimbă stivuitor'},
+  ru:{revBadge:'Отзывы клиентов',revTitle:'Что о нас говорят клиенты',revMore:'Больше отзывов в Google',faqBtn:'Частые вопросы →',waText:'Напишите нам в WhatsApp',ftStock:'Обзор наличия',ftBuy:'Купить б/у погрузчик',ftDealer:'Дилер в Северной Голландии',priceOnReq:'Цена по запросу',
+    faqQ1:'Сколько стоит погрузчик?',faqA1:'Цена погрузчика зависит от конкретной машины: марки, года выпуска, типа привода, грузоподъёмности, высоты подъёма и наработки в моточасах. Поэтому фиксированной цены нет. Хотите узнать цену конкретного погрузчика? Позвоните или напишите нам — мы быстро назовём честную цену и дадим персональную консультацию.',
+    faqQ2:'Можно ли сдать мой старый погрузчик в зачёт?',faqA2:'Конечно. Мы покупаем погрузчики и охотно примем вашу текущую машину в зачёт. Отправьте нам данные через WhatsApp или форму обратной связи, и мы назовём справедливую цену.',
+    faqQ3:'Можно ли сначала посмотреть погрузчик?',faqA3:'Да, осмотр возможен по предварительной записи в Вирингервирфе. Свяжитесь с нами, и мы назначим время, чтобы вы увидели машину лично.',
+    faqQ4:'Вы организуете транспортировку и доставку?',faqA4:'Транспортировку можно организовать по всем Нидерландам. Мы обсудим самый быстрый и выгодный вариант для вашего региона.',
+    contactInvite:'Чем мы можем вам помочь? Выберите ниже и оставьте свои данные — для покупки, аренды, проверки, продажи или обмена погрузчика. Мы всегда отвечаем быстро и лично.',
+    intKopen:'Купить погрузчик',intHuren:'Арендовать погрузчик',intKeuren:'Проверить погрузчик',intVerkopen:'Продать погрузчик',intInruilen:'Обменять погрузчик'}
+};
+Object.keys(croNew).forEach(function(l){ t[l] = Object.assign(t[l] || {}, croNew[l]); });
+
 // ══════════════════════════════════════════════
 // TRUCKS DATA (draaiuren as number for filtering)
 // ══════════════════════════════════════════════
@@ -2857,6 +2900,7 @@ function safeSetLang(c){ try { localStorage.setItem('bspaansen_lang', c); } catc
 let currentLang = safeGetLang() || 'nl';
 
 const SOLD_TXT={nl:'Verkocht',en:'Sold',de:'Verkauft',fr:'Vendu',es:'Vendido',it:'Venduto',ro:'Vândut',ru:'Продано'};
+const RES_TXT={nl:'Gereserveerd',en:'Reserved',de:'Reserviert',fr:'Réservé',es:'Reservado',it:'Riservato',ro:'Rezervat',ru:'Зарезервировано'};
 function soldSticker(){ return '<span class="sold-sticker">'+(SOLD_TXT[currentLang]||'Verkocht')+'</span>'; }
 function getT(key) { return (t[currentLang] && t[currentLang][key]) || (t.nl[key]) || key; }
 
@@ -2883,6 +2927,7 @@ function applyTranslations() {
   }
   renderTrucks(trucks);
   renderReviews();
+  document.querySelectorAll('#trucksGrid [data-i18n]').forEach(el => { const v = getT(el.getAttribute('data-i18n')); if (v) el.textContent = v; });
 }
 
 function setLang(code) {
@@ -2940,7 +2985,7 @@ function renderTrucks(list) {
       <div class="truck-img">
         ${t2.fotos && t2.fotos.length ? `<img src="${t2.fotos[0]}" alt="${esc(t2.merk)} ${esc(t2.type)}" loading="lazy" style="width:100%;height:100%;object-fit:cover">` : '<div class="truck-img-placeholder">🏗️</div>'}
         ${t2.status === 'verkocht' ? soldSticker() : ''}
-        ${t2.status === 'gereserveerd' ? '<span style="position:absolute;top:12px;left:12px;background:#f59e0b;color:#0a1628;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:3px;z-index:2">Gereserveerd</span>' : ''}
+        ${t2.status === 'gereserveerd' ? '<span style="position:absolute;top:12px;left:12px;background:#f59e0b;color:#0a1628;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:3px;z-index:2">'+(RES_TXT[currentLang]||'Gereserveerd')+'</span>' : ''}
         <span class="truck-view-hint" data-i18n="truckViewHint">Bekijk details</span>
         <span class="truck-price-badge">${t2.status==='verkocht'?SOLD_TXT[currentLang]||'Verkocht':t2.prijs}</span>
       </div>
@@ -3553,7 +3598,7 @@ function sheetToTrucks(text){
     const prijsNum=num(g('prijs'));
     const fotos=[1,2,3,4,5,6,7,8].map(k=>photoUrl(g('foto '+k))).filter(Boolean);
     out.push({id:i+1,merk,type,bouwjaar:num(g('bouwjaar')),hefkg,hefvermogen:fmt(hefkg)+' kg',
-      draaiuren:num(g('draaiuren')),prijsNum,prijs:prijsNum?'€ '+fmt(prijsNum):'Prijs op aanvraag',brandstof,
+      draaiuren:num(g('draaiuren')),prijsNum,get prijs(){return this.prijsNum?'€ '+fmt(this.prijsNum):getT('priceOnReq');},brandstof,
       status:status==='gereserveerd'?'gereserveerd':(status==='verkocht'?'verkocht':'beschikbaar'),mast:g('mast'),conditie:g('conditie'),
       beschrijving:g('beschrijving'),fotos});
   });
