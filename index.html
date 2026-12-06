@@ -1444,7 +1444,7 @@
   <div class="container">
     <div class="why-head reveal">
       <span class="badge" data-i18n="whyBadge">Waarom B-Spaansen</span>
-      <h2 class="section-title" style="color:var(--navy)" data-i18n="whyTitle">Waarom kiezen voor B-Spaansen?</h2>
+      <h2 class="section-title" style="color:var(--navy)" data-i18n="whyTitle">Waarom kiezen voor <span style="white-space:nowrap">B-Spaansen&nbsp;?</span></h2>
       <div class="review-score-row" id="reviewScore" style="margin-top:18px"><!-- JS: Google-score --></div>
     </div>
     <div class="why-grid reveal reveal-delay-1">
@@ -2864,7 +2864,10 @@ function applyTranslations() {
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const key = el.getAttribute('data-i18n');
     const val = getT(key);
-    if (val) el.textContent = val;
+    if (val) {
+      if (key === 'whyTitle') el.innerHTML = val.replace(/B-Spaansen\s*\?/, '<span style="white-space:nowrap">B-Spaansen&nbsp;?</span>');
+      else el.textContent = val;
+    }
   });
   document.querySelectorAll('[data-i18n-ph]').forEach(el => {
     const key = el.getAttribute('data-i18n-ph');
