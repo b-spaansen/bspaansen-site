@@ -3,7 +3,7 @@ import sys, json, html, os
 sys.path.insert(0, os.path.dirname(__file__))
 from faq_data import CATS, SOURCES
 BASE = "https://b-spaansen.nl"
-DATE = "2026-11-23"
+DATE = "2026-12-06"
 WA = "https://wa.me/31629061612?text=Hallo%2C%20ik%20heb%20een%20vraag%20over%20heftrucks."
 CTA = {
  "koop": ("Bekijk de actuele voorraad", "voorraad.html"),

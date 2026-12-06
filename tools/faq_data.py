@@ -337,3 +337,36 @@ SOURCES = [
  ("Bobcat: When to use diesel or LPG forklifts instead of electric", "https://www.bobcat.com/eu/en/buyers-guides/product-guides/when-to-use-diesel-or-lpg-forklifts-instead-of-electric"),
  ("Stigas: Heftruckinstructie", "https://stigas.nl/heftruckinstructie-het-nederlands"),
 ]
+
+
+# ── Aanvulling: vragen die mensen bij Google stellen over heftruck kopen, inkoop en inruil ──
+def _cat(slug):
+    return next(c for c in CATS if c[0] == slug)[3]
+_cat('heftruck-kopen').extend([
+    ('Waar vind ik goedkope tweedehands heftrucks?',
+     'Goedkope tweedehands heftrucks vind je bij dealers met eigen voorraad, op handelsplatforms en bij bedrijven die machines afstoten. De laagste prijs is niet altijd de beste koop: let op draaiuren, onderhoud, keuring en wat er bij de machine hoort. Een eerlijke dealer noemt de staat van de machine vooraf en laat je de heftruck zien en testen.',
+     'Bij B-Spaansen koop je een nagekeken tweedehands heftruck tegen een scherpe prijs. Bel of app voor de actuele voorraad.', 'koop'),
+    ('Wat is een vorkheftruck?',
+     'Een vorkheftruck is de gewone heftruck met twee vorken aan een hefmast, waarmee je pallets en andere lasten optilt en verplaatst. Dat kan een diesel-, LPG- of elektrische heftruck zijn. Gangbare hefvermogens liggen tussen 1,5 en 3,5 ton, voor zwaarder werk bestaan er ook trucks van 5 ton of meer.',
+     'B-Spaansen verkoopt gebruikte vorkheftrucks, onder meer van Toyota, Doosan en Hyster.', 'koop'),
+    ('Kan een particulier of zzp\'er een heftruck kopen?',
+     'Ja. Een heftruck kopen kan als bedrijf, zzp\'er of particulier. Voor het besturen is wel een bewijs van vakbekwaamheid of een instructie nodig als je de heftruck in werksituaties gebruikt. Vraag bij aankoop naar de btw-situatie: prijzen voor bedrijven zijn vaak exclusief btw.',
+     'Bij B-Spaansen zijn bedrijven, zzp\'ers en particulieren welkom. Prijzen staan exclusief btw.', 'koop'),
+    ('Waar moet ik op letten bij een heftruck kopen als occasion?',
+     'Kijk naar draaiuren, onderhoudshistorie, lekkages, staat van mast, kettingen, vorken en banden, en vraag een recent keuringsrapport. Test de machine: heffen, kantelen, sturen en remmen. Bij een elektrische heftruck beoordeel je ook de accu. Een occasion-heftruck van een dealer biedt meer zekerheid dan een anonieme aankoop.',
+     'Bij B-Spaansen kun je de heftruck op afspraak bekijken en testen in Wieringerwerf.', 'koop'),
+    ('Heftruck kopen in Noord-Holland: waar kan dat?',
+     'In Noord-Holland kun je gebruikte heftrucks kopen bij regionale dealers. Handig is een dealer die dichtbij zit, zodat je de machine kunt bekijken en snel contact hebt voor vragen of service.',
+     'B-Spaansen zit in Wieringerwerf, goed bereikbaar vanuit onder meer Hoorn, Alkmaar, Schagen, Den Helder, Medemblik en Enkhuizen. Transport door heel Nederland is bespreekbaar.', 'loc'),
+    ('Welke heftruck kan ik beter kopen: diesel, LPG of elektrisch?',
+     'Kies diesel voor zwaar werk buiten, LPG als je flexibel binnen en buiten werkt en elektrisch voor gesloten magazijnen: stil, schoon en weinig onderhoud. Kijk ook naar hefvermogen, hefhoogte, mast en banden. Laat je adviseren op basis van je dagelijkse gebruik.',
+     'B-Spaansen heeft diesel-, LPG- en elektrische heftrucks. Vraag gerust advies over welke het best bij jouw werk past.', 'koop'),
+])
+_cat('heftruck-verkopen-en-inruilen').extend([
+    ('Hoe verkoop ik mijn heftruck snel en zonder gedoe?',
+     'Verzamel merk, type, bouwjaar, draaiuren, hefvermogen, mast en een paar duidelijke foto\'s. Vraag een prijsindicatie bij een koper die heftrucks inkoopt en spreek een moment af voor ophalen en betaling. Zo verkoop je zonder advertenties en bezichtigingen van particulieren.',
+     'B-Spaansen koopt heftrucks in. Stuur de gegevens en foto\'s via WhatsApp voor een eerlijke prijsindicatie.', 'inruil'),
+    ('Wat betekent heftruck inkoop?',
+     'Heftruck inkoop betekent dat een dealer jouw gebruikte heftruck van je koopt, bijvoorbeeld als je hem niet meer nodig hebt of wilt vervangen. Je verkoopt dan direct aan het bedrijf in plaats van via een advertentie.',
+     'B-Spaansen doet heftruck inkoop en neemt je machine ook aan als inruil bij de aankoop van een andere heftruck.', 'inruil'),
+])
