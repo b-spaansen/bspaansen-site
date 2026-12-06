@@ -872,7 +872,7 @@
     @media (max-width:968px) {
       .mobile-cta-bar {
         display:grid; grid-template-columns:1fr 1fr; position:fixed; left:0; right:0; bottom:0;
-        z-index:1500; box-shadow:0 -4px 20px rgba(0,0,0,0.22);
+        z-index:1500; box-shadow:none; border-top:1px solid rgba(10,22,40,0.12);
       }
       .mobile-cta-bar a {
         display:flex; align-items:center; justify-content:center; gap:8px;
@@ -1024,6 +1024,12 @@
       .why-card { padding:26px 20px; }
       .review-score-num { font-size:34px; }
     }
+
+    /* Vaste kleur tijdens scrollen: geen schaduw-waas van vaste balken over de inhoud */
+    nav, .product-topbar { box-shadow:none !important; }
+    .mobile-cta-bar { box-shadow:none !important; }
+    html, body { -webkit-text-size-adjust:100%; }
+    .hero-card, #home { background-attachment:scroll !important; }
 
     /* PAGE TRANSITIONS — bewust UIT.
        Reden: 'navigation: auto' liet bij cross-document navigatie (home ⇄ bezoek-onze-locatie.html)
