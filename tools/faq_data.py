@@ -370,3 +370,27 @@ _cat('heftruck-verkopen-en-inruilen').extend([
      'Heftruck inkoop betekent dat een dealer jouw gebruikte heftruck van je koopt, bijvoorbeeld als je hem niet meer nodig hebt of wilt vervangen. Je verkoopt dan direct aan het bedrijf in plaats van via een advertentie.',
      'B-Spaansen doet heftruck inkoop en neemt je machine ook aan als inruil bij de aankoop van een andere heftruck.', 'inruil'),
 ])
+
+_cat('soorten-heftrucks').extend([
+    ('Kies ik voor een 3-wiel of 4-wiel heftruck?',
+     'Een 3-wielheftruck (elektrisch) is wendbaarder en heeft een kleinere draaicirkel, handig in smalle gangpaden en drukke magazijnen. Een 4-wielheftruck staat stabieler, vooral op een ongelijke ondergrond of buiten, en is vaak geschikt voor zwaardere lasten. Kies op basis van gangbreedte, ondergrond en hefvermogen.',
+     'Twijfel je tussen 3 wielen en 4 wielen? B-Spaansen denkt graag mee over wat bij jouw werkplek past.', 'koop'),
+])
+_cat('heftruck-kopen').extend([
+    ('Kan ik beter een nieuwe of een gebruikte heftruck kopen?',
+     'Een nieuwe heftruck heeft garantie en de nieuwste techniek, maar kost aanzienlijk meer en verliest in het begin snel waarde. Een gebruikte heftruck is goedkoper en voor de meeste bedrijven ruim voldoende, zeker bij beperkt of wisselend gebruik. Een nieuwe machine loont vooral bij zeer intensief gebruik, bijvoorbeeld meerdere ploegen per dag.',
+     'Bij B-Spaansen koop je een nagekeken tweedehands heftruck met een scherpe prijs. Bel of app voor de actuele voorraad.', 'koop'),
+    ('Is kopen voordeliger dan leasen of huren?',
+     'Bij langdurig, regelmatig gebruik is kopen meestal voordeliger: je betaalt eenmalig en houdt restwaarde. Huren of leasen betekent vaste maandlasten, vaak inclusief onderhoud, en past bij wisselend gebruik of als je niet wilt investeren. Een gebruikte heftruck kopen verlaagt de investering sterk.',
+     'Wil je kopen of huren vergelijken? Vraag B-Spaansen om een prijs voor beide opties.', 'koop'),
+])
+_cat('accu-en-banden').extend([
+    ('Welke banden zijn nodig: volrubber, luchtbanden of non-marking?',
+     'Volrubber (superelastische) banden zijn geschikt voor vlakke binnenvloeren en slijten langzaam. Luchtbanden geven meer demping en grip op oneffen of buiten terrein. Non-marking banden laten geen zwarte strepen achter en worden gebruikt in voedsel, farmacie en schone hallen.',
+     'Vraag B-Spaansen naar de banden onder de heftruck die je wilt kopen, zodat ze passen bij je vloer en terrein.', 'koop'),
+])
+_cat('hefvermogen-en-hefhoogte').extend([
+    ('Past een heftruck door lage deuropeningen of in een zeecontainer?',
+     'Kijk naar de ingeschoven masthoogte en of de mast vrije heffing heeft. Met vrije heffing kan de vork omhoog zonder dat de mast hoger wordt, zodat je onder lage deuren of in een container kunt werken. Een duplex- of triplexmast met vrije heffing is hiervoor het meest geschikt. Controleer altijd de masthoogte en het hefvermogen op de typeplaat.',
+     'Heb je een heftruck nodig voor containers of lage ruimtes? Vraag B-Spaansen naar de ingeschoven masthoogte en vrije heffing van de heftruck.', 'koop'),
+])
