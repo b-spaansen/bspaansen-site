@@ -435,6 +435,11 @@
     .trucks-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:24px; }
     .truck-card { background:var(--white); border-radius:6px; overflow:hidden; box-shadow:0 2px 12px rgba(0,0,0,0.07); transition:all 0.25s ease; border:1.5px solid transparent; }
     .truck-card:hover { transform:translateY(-6px); box-shadow:var(--shadow); border-color:var(--accent); }
+
+    /* VERKOCHT-sticker */
+    .sold-sticker{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-18deg);z-index:5;background:#f97316;color:#fff;font-weight:900;font-size:clamp(22px,5vw,40px);letter-spacing:.14em;text-transform:uppercase;padding:8px 46px;border:3px solid #fff;box-shadow:0 6px 22px rgba(0,0,0,.35);white-space:nowrap;pointer-events:none;border-radius:4px}
+    .truck-card.sold .truck-img img,.pg-main.sold img{filter:grayscale(.45) brightness(.82)}
+    .truck-card.sold .truck-price-badge{background:#64748b}
     .truck-img { aspect-ratio:4/3; background:var(--navy); position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center; }
     .truck-img-placeholder { font-size:80px; opacity:0.2; }
     .truck-price-badge { position:absolute; bottom:12px; right:12px; background:var(--navy); color:var(--white); font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:20px; padding:6px 14px; border-radius:3px; border-left:3px solid var(--accent); }
@@ -2842,6 +2847,8 @@ function safeGetLang(){ try { return localStorage.getItem('bspaansen_lang'); } c
 function safeSetLang(c){ try { localStorage.setItem('bspaansen_lang', c); } catch(e){} }
 let currentLang = safeGetLang() || 'nl';
 
+const SOLD_TXT={nl:'Verkocht',en:'Sold',de:'Verkauft',fr:'Vendu',es:'Vendido',it:'Venduto',ro:'Vândut',ru:'Продано'};
+function soldSticker(){ return '<span class="sold-sticker">'+(SOLD_TXT[currentLang]||'Verkocht')+'</span>'; }
 function getT(key) { return (t[currentLang] && t[currentLang][key]) || (t.nl[key]) || key; }
 
 function applyTranslations() {
@@ -2917,12 +2924,13 @@ function renderTrucks(list) {
     return;
   }
   grid.innerHTML = list.map(t2 => `
-    <div class="truck-card reveal" onclick="openProductPage(${t2.id})">
+    <div class="truck-card reveal${t2.status==='verkocht'?' sold':''}" onclick="openProductPage(${t2.id})">
       <div class="truck-img">
         ${t2.fotos && t2.fotos.length ? `<img src="${t2.fotos[0]}" alt="${esc(t2.merk)} ${esc(t2.type)}" loading="lazy" style="width:100%;height:100%;object-fit:cover">` : '<div class="truck-img-placeholder">🏗️</div>'}
+        ${t2.status === 'verkocht' ? soldSticker() : ''}
         ${t2.status === 'gereserveerd' ? '<span style="position:absolute;top:12px;left:12px;background:#f59e0b;color:#0a1628;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:3px;z-index:2">Gereserveerd</span>' : ''}
         <span class="truck-view-hint" data-i18n="truckViewHint">Bekijk details</span>
-        <span class="truck-price-badge">${t2.prijs}</span>
+        <span class="truck-price-badge">${t2.status==='verkocht'?SOLD_TXT[currentLang]||'Verkocht':t2.prijs}</span>
       </div>
       <div class="truck-body">
         <div class="truck-title">${t2.merk} ${t2.type}</div>
@@ -3136,9 +3144,10 @@ function renderProductPage(truck) {
   document.getElementById('productBody').innerHTML = `
     <div class="product-grid">
       <div class="pg-gallery">
-        <div class="pg-main" id="pgMain">
+        <div class="pg-main${truck.status==='verkocht'?' sold':''}" id="pgMain">
           ${photoPlaceholder(d.fotos[0])}
-          <span class="pg-main-badge">${truck.prijs}</span>
+          ${truck.status==='verkocht'?soldSticker():''}
+          <span class="pg-main-badge">${truck.status==='verkocht'?(SOLD_TXT[currentLang]||'Verkocht'):truck.prijs}</span>
           <span class="pg-main-label" id="pgMainLabel">${d.fotos[0].label}</span>
         </div>
         <div class="pg-thumbs">
@@ -3152,10 +3161,10 @@ function renderProductPage(truck) {
       </div>
 
       <div class="pg-info">
-        <div class="pg-badge" data-i18n="stockBadge">Beschikbare Voorraad</div>
+        <div class="pg-badge"${truck.status==='verkocht'?' style="display:none"':''} data-i18n="stockBadge">Beschikbare Voorraad</div>
         <h1 class="pg-title">${truck.merk} ${truck.type}</h1>
         <p class="pg-sub">${getT('specYear')} ${truck.bouwjaar} &nbsp;·&nbsp; ${fuelLabel(truck.brandstof)} &nbsp;·&nbsp; ${truck.hefvermogen}</p>
-        <div class="pg-price">${truck.prijs}</div>
+        <div class="pg-price"${truck.status==='verkocht'?' style="color:#f97316"':''}>${truck.status==='verkocht'?(SOLD_TXT[currentLang]||'Verkocht'):truck.prijs}</div>
         <p class="pg-price-note" data-i18n="pgPriceNote">Prijs excl. BTW · vrijblijvend bezichtigen op afspraak</p>
 
         <div class="pg-cta">
@@ -3503,13 +3512,14 @@ function sheetToTrucks(text){
   const col=n=>head.indexOf(n);
   const num=v=>{ const n=parseInt(String(v||'').replace(/[^\d]/g,''),10); return isNaN(n)?0:n; };
   const fmt=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+  const VERKOCHT_EXTRA=['toyota tonero 25 2015'];
   const out=[];
   rows.slice(1).forEach((r,i)=>{
     const g=n=>{ const k=col(n); return k<0?'':(r[k]||'').trim(); };
     const merk=g('merk'), type=g('type');
     if(!merk||!type||/^[-–—\s]*$/.test(merk)||/^[-–—\s]*$/.test(type)) return;
-    const status=g('status').toLowerCase();
-    if(status==='verkocht') return;
+    let status=g('status').toLowerCase();
+    if(VERKOCHT_EXTRA.indexOf((merk+' '+type+' '+g('bouwjaar')).toLowerCase())>-1) status='verkocht';
     const b=g('brandstof').toLowerCase();
     const brandstof=/diesel/.test(b)?'Diesel':(/gas|lpg/.test(b)?'Gas':'Elektrisch');
     const hefRaw=(g('hefvermogen (kg)')||g('hefvermogen')).toLowerCase();
@@ -3520,9 +3530,10 @@ function sheetToTrucks(text){
     const fotos=[1,2,3,4,5,6,7,8].map(k=>photoUrl(g('foto '+k))).filter(Boolean);
     out.push({id:i+1,merk,type,bouwjaar:num(g('bouwjaar')),hefkg,hefvermogen:fmt(hefkg)+' kg',
       draaiuren:num(g('draaiuren')),prijsNum,prijs:prijsNum?'€ '+fmt(prijsNum):'Prijs op aanvraag',brandstof,
-      status:status==='gereserveerd'?'gereserveerd':'beschikbaar',mast:g('mast'),conditie:g('conditie'),
+      status:status==='gereserveerd'?'gereserveerd':(status==='verkocht'?'verkocht':'beschikbaar'),mast:g('mast'),conditie:g('conditie'),
       beschrijving:g('beschrijving'),fotos});
   });
+  out.sort((a,b)=>(a.status==='verkocht')-(b.status==='verkocht'));
   return out;
 }
 (function loadSheetStock(){

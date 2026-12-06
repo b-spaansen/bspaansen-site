@@ -24,6 +24,8 @@ def photo(u):
     if m: return f'https://lh3.googleusercontent.com/d/{m.group(1)}=w1200'
     return u if re.match(r'https?://', u) else ''
 
+VERKOCHT_EXTRA = ['toyota tonero 25 2015']
+
 def load():
     text = open(os.path.join(ROOT, 'voorraad.csv'), encoding='utf-8').read()
     rows = [r for r in csv.reader(io.StringIO(text)) if any(c.strip() for c in r)]
@@ -34,7 +36,7 @@ def load():
         merk, typ = g('merk'), g('type')
         if not merk or not typ or re.fullmatch(r'[-–—\s]*', merk) or re.fullmatch(r'[-–—\s]*', typ): continue
         status = g('status').lower()
-        if status == 'verkocht': continue
+        if f"{merk} {typ} {g('bouwjaar')}".lower() in VERKOCHT_EXTRA: status = 'verkocht'
         b = g('brandstof').lower()
         brand = 'Diesel' if 'diesel' in b else ('Gas (LPG)' if re.search(r'gas|lpg', b) else ('Elektrisch' if re.search(r'elek|electr|accu', b) else ''))
         hr = (g('hefvermogen (kg)') or g('hefvermogen')).lower()
@@ -50,7 +52,7 @@ def load():
         while slug in used: slug = f'{base}-{n}'; n += 1
         used.add(slug)
         out.append(dict(slug=slug, merk=merk, type=typ, year=year, hef=hef, uren=num(g('draaiuren')), prijs=num(g('prijs')),
-                        brand=brand, status='gereserveerd' if status == 'gereserveerd' else 'beschikbaar',
+                        brand=brand, status=status if status in ('gereserveerd', 'verkocht') else 'beschikbaar',
                         mast=g('mast'), conditie=g('conditie'), besch=g('beschrijving'),
                         fotos=[p for p in (photo(g(f'foto {k}')) for k in range(1, 9)) if p]))
     return out
@@ -71,7 +73,7 @@ h1 em{font-style:normal;color:var(--accent)}
 .sub{color:#cbd5e1;margin-top:8px;font-size:17px}
 main{padding:30px 0 60px}
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin-bottom:26px}
-.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:#e2e8f0}
+.sold{position:relative}.sold-sticker{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-18deg);background:#f97316;color:#fff;font-weight:900;font-size:clamp(22px,6vw,42px);letter-spacing:.14em;text-transform:uppercase;padding:8px 46px;border:3px solid #fff;box-shadow:0 6px 22px rgba(0,0,0,.35);white-space:nowrap;pointer-events:none;border-radius:4px;z-index:3}.gal .sold{aspect-ratio:16/10;max-height:560px}.card .sold{aspect-ratio:16/10}.sold img{filter:grayscale(.45) brightness(.82)}.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:#e2e8f0}
 .gal img:first-child{grid-column:1/-1;aspect-ratio:16/10;max-height:560px}
 .price{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:40px;color:var(--accent);line-height:1}
 .price small{display:block;font-family:'Barlow',sans-serif;font-weight:400;font-size:14px;color:var(--mut);margin-top:6px}
@@ -142,7 +144,7 @@ def truck_page(t):
     if t['brand']: specs.append(('Brandstof / aandrijving', t['brand']))
     if t['mast']: specs.append(('Mast', t['mast']))
     if t['conditie']: specs.append(('Conditie', t['conditie']))
-    specs.append(('Status', 'Gereserveerd' if t['status'] == 'gereserveerd' else 'Beschikbaar'))
+    specs.append(('Status', {'gereserveerd': 'Gereserveerd', 'verkocht': 'Verkocht'}.get(t['status'], 'Beschikbaar')))
     desc = f"Gebruikte {name}" if t['hef'] else f"{name}"; desc = desc + (f", {fmt(t['hef'])} kg hefvermogen" if t['hef'] else '') + (f", {t['brand'].lower()}" if t['brand'] else '') + \
            (f", {fmt(t['uren'])} draaiuren" if t['uren'] else '') + (f", € {fmt(t['prijs'])} excl. btw" if t['prijs'] else '') + \
            ". Te koop bij B-Spaansen in Wieringerwerf, bezichtigen op afspraak."
@@ -152,7 +154,7 @@ def truck_page(t):
           "additionalProperty": [{"@type": "PropertyValue", "name": k, "value": v} for k, v in specs if k not in ('Merk', 'Type')]}
     if t['fotos']: ld["image"] = t['fotos']
     offer = {"@type": "Offer", "priceCurrency": "EUR", "seller": SELLER,
-             "availability": "https://schema.org/LimitedAvailability" if t['status'] == 'gereserveerd' else "https://schema.org/InStock",
+             "availability": {"gereserveerd": "https://schema.org/LimitedAvailability", "verkocht": "https://schema.org/SoldOut"}.get(t['status'], "https://schema.org/InStock"),
              "url": f"{BASE}/heftruck/{t['slug']}.html", "itemCondition": "https://schema.org/UsedCondition"}
     if t['prijs']:
         offer["price"] = str(t['prijs']); offer["valueAddedTaxIncluded"] = False
@@ -165,8 +167,11 @@ def truck_page(t):
         {"@type": "ListItem", "position": 2, "name": "Voorraad", "item": BASE + "/voorraad.html"},
         {"@type": "ListItem", "position": 3, "name": name, "item": f"{BASE}/heftruck/{t['slug']}.html"}]}
     gal = ''.join(f'<img src="{e(p)}" alt="{e(name)}{' heftruck' if t['hef'] else ''}, foto {i}" loading="{"eager" if i == 1 else "lazy"}">' for i, p in enumerate(t['fotos'], 1))
+    if t['status'] == 'verkocht' and t['fotos']:
+        i0 = gal.index('>') + 1
+        gal = '<div class="sold" style="grid-column:1/-1">' + gal[:i0] + '<span class="sold-sticker">Verkocht</span></div>' + gal[i0:]
     paras = ''.join(f'<p>{e(x.strip())}</p>' for x in re.split(r'\n\s*\n|\n', t['besch']) if x.strip())
-    price = (f'<div class="price">€ {fmt(t["prijs"])}<small>Prijs excl. btw · vrijblijvend bezichtigen op afspraak</small></div>'
+    price = ('<div class="price" style="font-size:28px;color:#f97316">Verkocht – helaas niet meer beschikbaar</div>' if t['status'] == 'verkocht' else f'<div class="price">€ {fmt(t["prijs"])}<small>Prijs excl. btw · vrijblijvend bezichtigen op afspraak</small></div>'
              if t['prijs'] else '<div class="price" style="font-size:28px">Prijs op aanvraag</div>')
     msg = f"Hallo, ik heb interesse in de {name} (zie b-spaansen.nl/heftruck/{t['slug']}.html)."
     from urllib.parse import quote
@@ -194,8 +199,9 @@ def index_page(ts):
     cards = ''
     for t in ts:
         img = f'<img src="{e(t["fotos"][0])}" alt="{e(title_of(t))}" loading="lazy">' if t['fotos'] else ''
+        if t['status'] == 'verkocht' and img: img = f'<div class="sold">{img}<span class="sold-sticker">Verkocht</span></div>'
         meta = ' · '.join(x for x in [t['brand'], f"{fmt(t['hef'])} kg" if t['hef'] else '', f"{fmt(t['uren'])} uur" if t['uren'] else ''] if x)
-        cards += f'<a class="card" href="/heftruck/{t["slug"]}.html">{img}<div><h2>{e(title_of(t))}</h2><p>{e(meta)}</p><p class="p">{"€ " + fmt(t["prijs"]) + " excl. btw" if t["prijs"] else "Prijs op aanvraag"}{" · Gereserveerd" if t["status"] == "gereserveerd" else ""}</p></div></a>'
+        cards += f'<a class="card" href="/heftruck/{t["slug"]}.html">{img}<div><h2>{e(title_of(t))}</h2><p>{e(meta)}</p><p class="p">{"Verkocht" if t["status"] == "verkocht" else ("€ " + fmt(t["prijs"]) + " excl. btw" if t["prijs"] else "Prijs op aanvraag")}{" · Gereserveerd" if t["status"] == "gereserveerd" else ""}</p></div></a>'
     body = f'''<section class="hero"><div class="wrap"><div class="crumbs"><a href="/">Home</a> › Voorraad</div>
 <h1>Gebruikte heftrucks <em>uit voorraad</em></h1>
 <p class="sub">{len(ts)} machine{'s' if len(ts) != 1 else ''} beschikbaar · bijgewerkt {datetime.date.today().strftime('%d-%m-%Y')} · bezichtigen op afspraak in Wieringerwerf</p></div></section>
