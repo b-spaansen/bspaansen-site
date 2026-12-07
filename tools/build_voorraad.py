@@ -95,7 +95,7 @@ td,th{text-align:left;padding:10px 12px;border-bottom:1px solid #e2e8f0}th{width
 footer{background:var(--navy);color:#cbd5e1;padding:36px 0;font-size:15px}footer a{color:var(--accent);text-decoration:none}
 @media(max-width:700px){.gal{grid-template-columns:1fr 1fr;gap:8px}.hero{padding:30px 0 26px}.bar nav a:not(.tel){display:none}.bar img{height:36px}.price{font-size:34px}.btn{flex:1}}"""
 
-LANDING = ['gebruikte-heftruck-kopen', 'heftruck-verkopen-inruilen', 'heftruck-huren', 'heftruckdealer-noord-holland']
+LANDING = ['gebruikte-heftruck-kopen', 'heftruck-verkopen-inruilen', 'heftruck-huren', 'heftruckdealer-noord-holland', 'heftruck-kopen-gids']
 
 def shell(title, desc, canonical, ld, body, og_img=None, extra_css=''):
     return f'''<!DOCTYPE html>
@@ -128,7 +128,7 @@ def shell(title, desc, canonical, ld, body, og_img=None, extra_css=''):
 Schelphorst 22, A1 · 1771 SL Wieringerwerf<br>
 <a href="tel:+31629061612">+31 6 29061612</a> · <a href="mailto:Barryspaansen@gmail.com">Barryspaansen@gmail.com</a><br>
 Open donderdag t/m zondag, 08:00 – 19:00<br><br>
-<a href="/">Home</a> · <a href="/voorraad.html">Voorraad</a> · <a href="/faq.html">Kennisbank</a> · <a href="/bezoek-onze-locatie.html">Showroom</a><br><a href="/gebruikte-heftruck-kopen.html">Heftruck kopen</a> · <a href="/heftruck-verkopen-inruilen.html">Verkopen of inruilen</a> · <a href="/heftruck-huren.html">Heftruck huren</a> · <a href="/heftruckdealer-noord-holland.html">Dealer Noord-Holland</a></div></footer>
+<a href="/">Home</a> · <a href="/voorraad.html">Voorraad</a> · <a href="/faq.html">Kennisbank</a> · <a href="/bezoek-onze-locatie.html">Showroom</a><br><a href="/heftruck-kopen-gids.html">Koopgids</a> · <a href="/gebruikte-heftruck-kopen.html">Heftruck kopen</a> · <a href="/heftruck-verkopen-inruilen.html">Verkopen of inruilen</a> · <a href="/heftruck-huren.html">Heftruck huren</a> · <a href="/heftruckdealer-noord-holland.html">Dealer Noord-Holland</a></div></footer>
 </body></html>'''
 
 SELLER = {"@type": "AutoDealer", "name": "B-Spaansen In- en Verkoop Heftrucks", "url": BASE + "/", "telephone": "+31629061612",

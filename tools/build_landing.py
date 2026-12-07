@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Bouwt de vier commerciële landingspagina's. Draait na build_voorraad.py (zelfde workflow)."""
-import os, sys, json, html
+import os, sys, json, html, re
 from urllib.parse import quote
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_voorraad as bv
@@ -17,6 +17,10 @@ EXTRA = """.art{max-width:800px}.art h2{font-family:'Barlow Condensed',sans-seri
 .answer{background:#fff7e6;border-left:5px solid var(--accent);padding:16px 18px;border-radius:8px;font-size:18px;margin:6px 0 18px}
 .faq h3{font-size:18px;color:var(--navy);margin:20px 0 6px}.srcs{font-size:14px;color:var(--mut);margin-top:30px}
 @media(max-width:700px){.art h2{font-size:24px}}"""
+
+def nb(h):
+    parts = re.split(r'(<[^>]+>)', h)
+    return ''.join(p if p.startswith('<') else p.replace('B-Spaansen', '<span style="white-space:nowrap">B-Spaansen</span>') for p in parts)
 
 def li(items): return '<ul>' + ''.join(f'<li>{x}</li>' for x in items) + '</ul>'
 def ol(items): return '<ol>' + ''.join(f'<li>{x}</li>' for x in items) + '</ol>'
@@ -49,7 +53,7 @@ def page(slug, title, desc, h1, h1em, sub, body, faq, sources, ts):
     html_body = f'''<section class="hero"><div class="wrap"><div class="crumbs"><a href="/">Home</a> › {e(h1)} {e(h1em)}</div>
 <h1>{e(h1)} <em>{e(h1em)}</em></h1><p class="sub">{e(sub)}</p></div></section>
 <main><div class="wrap art">{body}{faq_html}{cta}{src_html}</div></main>'''
-    return bv.shell(title, desc, f"{BASE}/{slug}.html", ld, html_body, extra_css=EXTRA)
+    return bv.shell(title, desc, f"{BASE}/{slug}.html", ld, nb(html_body), extra_css=EXTRA)
 
 import re
 def re_text(a): return re.sub(r'<[^>]+>', '', a)
@@ -130,6 +134,51 @@ def build():
          ('Wanneer kan ik langskomen?', 'Op afspraak, donderdag t/m zondag van 08:00 tot 19:00. Bel of app even vooraf.'),
          ('Leveren jullie ook buiten Noord-Holland?', 'Transport door heel Nederland is bespreekbaar.')],
         [], ts)
+
+    # 5. KOOPGIDS
+    out['heftruck-kopen-gids'] = page('heftruck-kopen-gids',
+        'Heftruck kopen: complete koopgids, prijzen & tips | B-Spaansen',
+        'Heftruck kopen? Lees de koopgids: wat kost een tweedehands heftruck, diesel, LPG of elektrisch, hefvermogen, mast, banden, keuring, inkoop en inruil. B-Spaansen Wieringerwerf.',
+        'Heftruck kopen:', 'de complete koopgids', 'Prijzen, diesel, LPG of elektrisch, waar let je op, inkoop en inruil · door B-Spaansen Heftrucks, Wieringerwerf',
+        f"""<div class="answer"><strong>Een heftruck kopen? Dit moet je weten.</strong> Bepaal eerst waar je de heftruck voor nodig hebt (binnen, buiten of allebei), kies daarna aandrijving, hefvermogen en mast, en controleer draaiuren, onderhoud en keuring. Een <strong>tweedehands heftruck</strong> van een dealer is voor de meeste bedrijven de slimste koop. Bij B-Spaansen in Wieringerwerf kun je <strong>gebruikte heftrucks kopen</strong>, <strong>heftruck verkopen of laten inkopen</strong> en je oude machine <strong>inruilen</strong>.</div>
+<h2>Heftruck kopen: waar begin je?</h2>
+<p>Wie een heftruck wil kopen stuit snel op veel keuze: diesel, LPG of elektrisch, 3 of 4 wielen, verschillende masten, merken en prijzen. Begin daarom bij je werk: wat is het zwaarste gewicht dat je regelmatig tilt, hoe hoog moet je stapelen, werk je binnen of buiten en hoeveel uur per dag staat de heftruck aan? Met die antwoorden wordt het keuzeproces veel overzichtelijker. Wil je direct kijken? Bekijk de <a href="/voorraad.html">heftrucks in voorraad</a>.</p>
+<h2>Nieuw of tweedehands heftruck kopen?</h2>
+<p>Een nieuwe heftruck heeft garantie en de nieuwste techniek, maar kost aanzienlijk meer en verliest in het begin snel waarde. Een <strong>gebruikte heftruck</strong> (occasion) is goedkoper en voor de meeste bedrijven ruim voldoende, zeker bij beperkt of wisselend gebruik. Nieuw loont vooral bij zeer intensief gebruik, bijvoorbeeld meerdere ploegen per dag.</p>
+<h2>Wat kost een tweedehands heftruck?</h2>
+<p>De prijs hangt af van merk, bouwjaar, draaiuren, hefvermogen, hefhoogte, mast, aandrijving, accu en onderhoudsstaat. Volgens <a href="{SUP}" target="_blank" rel="noopener">Supralift (2025)</a> liggen gebruikte elektrische heftrucks grofweg tussen € 5.000 en € 20.000, diesel tussen € 6.000 en € 25.000 en LPG tussen € 4.500 en € 18.000. Dit zijn indicaties, geen vaste prijzen. De prijs van elke heftruck van B-Spaansen staat bij de machine (excl. btw); bij sommige machines staat prijs op aanvraag.</p>
+{stock_cards(ts, 3)}
+<h2>Diesel, LPG of elektrisch: welke aandrijving past bij jou?</h2>
+{li(['<strong>Elektrische heftruck:</strong> standaard voor binnen. Geen uitstoot, stil en weinig onderhoud. Let op de staat en capaciteit van de accu (loodzuur of lithium-ion).',
+     '<strong>Diesel heftruck:</strong> geschikt voor zwaar werk buiten en lange werkdagen zonder laadmomenten.',
+     '<strong>LPG heftruck:</strong> flexibel binnen en buiten, mits er voldoende ventilatie is.'])}
+<h2>Welk hefvermogen en welke hefhoogte heb je nodig?</h2>
+<p>Neem het zwaarste gewicht dat je regelmatig tilt en tel er een veiligheidsmarge bij. Het opgegeven hefvermogen (bijvoorbeeld 2.500 kg) geldt bij een bepaalde hefhoogte en een bepaald lastzwaartepunt, vaak 500 mm. Bij grotere hefhoogte of met extra attachments zakt het werkelijke hefvermogen. Controleer daarom altijd de typeplaat en het restcapaciteitsdiagram. Meet ook de hoogte van de bovenste stelling.</p>
+<h2>Welke mast: simplex, duplex of triplex?</h2>
+<p>Een duplex- of triplexmast kan hoger heffen terwijl de heftruck ingeschoven lager blijft. Met <strong>vrije heffing</strong> kan de vork omhoog zonder dat de mast hoger wordt: handig onder lage deuropeningen en in een zeecontainer. Controleer de ingeschoven masthoogte en het hefvermogen op de typeplaat.</p>
+<h2>3 wielen of 4 wielen? En welke banden?</h2>
+<p>Een 3-wielheftruck (elektrisch) is wendbaar in smalle gangpaden. Een 4-wielheftruck staat stabieler op ongelijke ondergrond en is vaak geschikt voor zwaardere lasten. Volrubber (superelastische) banden passen bij vlakke binnenvloeren, luchtbanden bij buiten en oneffen terrein, en non-marking banden laten geen strepen achter in schone hallen.</p>
+<h2>Heftruckmerken: Toyota, Linde, Jungheinrich, STILL, Hyster, Doosan en meer</h2>
+<p>Het beste merk bestaat niet; het hangt af van gebruik, budget en service in je regio. Bekende merken zijn Toyota, Linde, Jungheinrich, STILL, Hyster, Yale, Crown, Doosan en Mitsubishi. Kies bij voorkeur een merk waarvoor onderdelen en monteurs goed beschikbaar zijn. Bij B-Spaansen staan regelmatig gebruikte Toyota-, Doosan- en Hyster-heftrucks.</p>
+<h2>Checklist: waar let je op bij een occasion heftruck?</h2>
+{li(['Draaiuren in verhouding tot de staat en het onderhoud', 'Lekkages: olie en hydrauliek', 'Staat van mast, kettingen, vorken, banden, remmen en stuurwerk', 'Bij elektrisch: de accu laten testen', 'Typeplaat, serienummer, CE-markering en onderhoudshistorie', 'Recent keuringsrapport', 'Zelf zien en proberen: heffen, kantelen, sideshift, sturen en remmen'])}
+<h2>Heftruck kopen, huren of leasen?</h2>
+<p>Bij langdurig, regelmatig gebruik is kopen meestal voordeliger: je betaalt eenmalig en houdt restwaarde. Huren of leasen betekent vaste maandlasten, vaak inclusief onderhoud, en past bij wisselend gebruik. Een gebruikte heftruck kopen verlaagt de investering sterk. Lees meer over <a href="/heftruck-huren.html">heftruck huren</a>.</p>
+<h2>Kosten na de aankoop: onderhoud, keuring en instructie</h2>
+<p>Reken naast de aanschafprijs op onderhoud, brandstof of stroom, slijtageonderdelen en bij elektrisch ooit een nieuwe accu. Een heftruck in bedrijfsmatig gebruik moet periodiek worden gekeurd, zie de informatie over <a href="{OND}" target="_blank" rel="noopener">arbeidsmiddelen keuren</a> van de overheid. Bestuurders hebben een goede instructie nodig, zie <a href="{STI}" target="_blank" rel="noopener">Stigas: heftruckinstructie</a>.</p>
+<h2>Heftruck verkopen, inkoop en inruil</h2>
+<p>Wil je een <strong>heftruck verkopen</strong>? B-Spaansen doet <strong>heftruck inkoop</strong>: wij kopen gebruikte heftrucks in, ook oudere machines. Bij de aankoop van een andere heftruck kun je je oude machine <strong>inruilen</strong>. Stuur merk, type, bouwjaar, draaiuren en foto&#39;s via WhatsApp voor een vrijblijvende prijsindicatie. Lees <a href="/heftruck-verkopen-inruilen.html">hoe verkopen en inruilen werkt</a>.</p>
+<h2>Heftruck kopen in Noord-Holland en heel Nederland</h2>
+<p>B-Spaansen zit in Wieringerwerf, goed bereikbaar vanuit onder meer Hoorn, Alkmaar, Schagen, Den Helder, Medemblik en Enkhuizen. Bezichtigen kan op afspraak en transport door heel Nederland is bespreekbaar. Zie ook <a href="/heftruckdealer-noord-holland.html">heftruckdealer Noord-Holland</a> en de <a href="/faq.html">kennisbank met 140+ antwoorden</a>.</p>""",
+        [('Wat kost een tweedehands heftruck?', f'De prijs verschilt sterk per machine. Volgens <a href="{SUP}" target="_blank" rel="noopener">Supralift (2025)</a> liggen gebruikte elektrische trucks grofweg tussen € 5.000 en € 20.000, diesel tussen € 6.000 en € 25.000 en LPG tussen € 4.500 en € 18.000.'),
+         ('Waar kan ik een gebruikte heftruck kopen?', 'Bij heftruckdealers, op handelsplatforms en bij bedrijven die machines afstoten. Bij B-Spaansen in Wieringerwerf kun je de heftruck op afspraak bekijken.'),
+         ('Is een tweedehands heftruck betrouwbaar?', 'Ja, mits goed onderhouden en goed gekozen. Betrouwbaarheid hangt af van onderhoud, gebruiksintensiteit en de inspectie voor aankoop.'),
+         ('Wat is beter: diesel, LPG of elektrisch?', 'Elektrisch voor binnen, diesel voor zwaar werk buiten, LPG voor flexibel gebruik binnen en buiten met voldoende ventilatie.'),
+         ('Kan ik een heftruck inruilen?', 'Ja. B-Spaansen neemt je oude heftruck aan als inruil bij de aankoop van een andere heftruck. Stuur de gegevens en foto&#39;s via WhatsApp.'),
+         ('Koopt B-Spaansen ook heftrucks in?', 'Ja. Stuur merk, type, bouwjaar, draaiuren en foto&#39;s voor een vrijblijvende prijsindicatie.'),
+         ('Kan een heftruck worden bezorgd?', 'Transport door heel Nederland is bij B-Spaansen bespreekbaar. Vraag vooraf naar de kosten voor jouw locatie.'),
+         ('Zijn de prijzen inclusief of exclusief btw?', 'De prijzen op de website van B-Spaansen zijn exclusief btw.')],
+        [('Supralift: wat kost een tweedehands vorkheftruck', SUP), ('Ondernemersplein: arbeidsmiddelen keuren', OND), ('Stigas: heftruckinstructie', STI)], ts)
     return out
 
 if __name__ == '__main__':

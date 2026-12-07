@@ -30,7 +30,7 @@ jobs:
         run: |
           git config user.name "voorraad-bot"
           git config user.email "voorraad-bot@users.noreply.github.com"
-          git add -A voorraad.csv voorraad.html heftruck sitemap.xml gebruikte-heftruck-kopen.html heftruck-verkopen-inruilen.html heftruck-huren.html heftruckdealer-noord-holland.html
+          git add -A voorraad.csv voorraad.html heftruck sitemap.xml gebruikte-heftruck-kopen.html heftruck-verkopen-inruilen.html heftruck-huren.html heftruckdealer-noord-holland.html heftruck-kopen-gids.html
           git diff --cached --quiet && echo "Geen wijzigingen" && exit 0
           git commit -m "Voorraad bijgewerkt vanuit Google Sheet"
           git push
