@@ -16,9 +16,12 @@ def slugify(s):
     return re.sub(r'[^a-z0-9]+', '-', s).strip('-')
 
 fotomap = json.load(open(os.path.join(ROOT, 'fotos.json'), encoding='utf-8')) if os.path.exists(os.path.join(ROOT, 'fotos.json')) else {}
+lokaal = json.load(open(os.path.join(ROOT, 'fotos-lokaal.json'), encoding='utf-8')) if os.path.exists(os.path.join(ROOT, 'fotos-lokaal.json')) else {}
 def photo(u):
     u = (u or '').strip()
     if not u: return ''
+    _m = re.search(r'drive\.google\.com/file/d/([\w-]+)', u)
+    if _m and _m.group(1) in lokaal: return 'https://b-spaansen.nl/' + lokaal[_m.group(1)]
     if u in fotomap: return f'https://lh3.googleusercontent.com/d/{fotomap[u]}=w1200'
     m = re.search(r'drive\.google\.com/file/d/([\w-]+)', u) or re.search(r'drive\.google\.com/(?:open|uc|thumbnail)\?[^#]*id=([\w-]+)', u)
     if m: return f'https://lh3.googleusercontent.com/d/{m.group(1)}=w1200'
