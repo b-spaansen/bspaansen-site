@@ -1005,7 +1005,16 @@
 
   
     /* SHOWROOM mobiel: rustige intro in de stijl van de mobiele homepage */
-    .showroom-photo { display:none; }
+    @media (min-width:769px) {
+      .showroom-intro .container { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); column-gap:48px; align-items:start; grid-auto-rows:min-content; align-content:center; }
+      .showroom-intro .container > .badge { justify-self:start; }
+      .showroom-intro .container > * { grid-column:1; }
+      .showroom-intro .container > .showroom-photo { grid-column:2; grid-row:1 / span 5; align-self:center; display:block; position:relative; margin:0; border-radius:22px; overflow:hidden; aspect-ratio:4/3; width:100%; background:#0a1628; box-shadow:0 14px 40px rgba(0,0,0,.35); border:1px solid rgba(255,255,255,.12); }
+      .showroom-photo img { width:100%; height:100%; object-fit:cover; object-position:40% center; display:block; }
+      .showroom-photo-tag { position:absolute; top:14px; right:14px; background:rgba(10,22,40,.92); color:var(--accent); border:1px solid rgba(245,158,11,.55); border-radius:14px; padding:7px 14px; font-size:13px; font-weight:700; letter-spacing:.02em; }
+      .showroom-intro .container > .hero-actions { margin-top:26px !important; }
+    }
+    @media (max-width:768px) { .showroom-photo { display:block; } }
     @media (max-width:768px) {
       .showroom-intro, .showroom-feat-sec { background:#f4f6fb !important; }
       .showroom-intro { padding-top:78px !important; padding-bottom:6px !important; }
