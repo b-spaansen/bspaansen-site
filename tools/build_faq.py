@@ -2,6 +2,8 @@
 import sys, json, html, os
 sys.path.insert(0, os.path.dirname(__file__))
 from faq_data import CATS, SOURCES
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import sitechrome as sc
 BASE = "https://b-spaansen.nl"
 DATE = "2026-12-06"
 WA = "https://wa.me/31629061612?text=Hallo%2C%20ik%20heb%20een%20vraag%20over%20heftrucks."
@@ -110,11 +112,11 @@ main{{max-width:1100px;margin:auto;padding:30px 20px 60px}}
 footer{{background:var(--navy);color:#cbd5e1;padding:36px 20px;font-size:15px}}
 footer a{{color:var(--accent);text-decoration:none}}
 @media(max-width:700px){{.bar nav a:not(.tel){{display:none}}.bar img{{height:36px}}.hero{{padding:36px 20px 30px}}.cat h2{{font-size:25px}}.qa h3{{font-size:18px}}.btn{{flex:1;text-align:center;display:flex;align-items:center;justify-content:center}}}}
+{sc.CSS}
 </style>
 </head>
 <body>
-<header><div class="bar"><a href="index.html"><img src="logo.png" alt="B-Spaansen Heftrucks"></a>
-<nav><a href="index.html#voorraad">Voorraad</a><a href="bezoek-onze-locatie.html">Showroom</a><a href="faq.html">Kennisbank</a><a class="tel" href="tel:+31629061612">+31 6 29061612</a></nav></div></header>
+{sc.nav()}
 <section class="hero"><div class="wrap">
 <div class="crumbs"><a href="index.html">Home</a> › Kennisbank</div>
 <h1>Alles over heftrucks: <em>{total} vragen, duidelijk beantwoord</em></h1>
@@ -127,11 +129,7 @@ footer a{{color:var(--accent);text-decoration:none}}
 <div class="src"><h2>Bronnen</h2><ul>{src}</ul>
 <p class="note">Prijzen en aantallen uit bronnen zijn indicaties en kunnen per machine en markt verschillen. Laatst bijgewerkt: 23 november 2026.</p></div>
 </main>
-<footer><div class="wrap"><strong style="color:#fff">B-Spaansen In- en Verkoop Heftrucks</strong><br>
-Schelphorst 22, A1 · 1771 SL Wieringerwerf<br>
-<a href="tel:+31629061612">+31 6 29061612</a> · <a href="mailto:Barryspaansen@gmail.com">Barryspaansen@gmail.com</a><br>
-Open donderdag t/m zondag, 08:00 – 19:00<br><br>
-<a href="index.html">Home</a> · <a href="index.html#voorraad">Voorraad</a> · <a href="bezoek-onze-locatie.html">Showroom</a></div></footer>
+{sc.footer()}{sc.mbar()}{sc.sticky()}
 <script>
 (function(){{var i=document.getElementById('q'),a=[].slice.call(document.querySelectorAll('.qa')),c=[].slice.call(document.querySelectorAll('.cat')),n=document.getElementById('nores');
 i.addEventListener('input',function(){{var v=i.value.trim().toLowerCase(),s=0;a.forEach(function(x){{var m=!v||x.textContent.toLowerCase().indexOf(v)>-1;x.style.display=m?'':'none';if(m)s++}});

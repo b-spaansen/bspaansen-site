@@ -52,7 +52,54 @@ td,th{text-align:left;padding:10px 12px;border-bottom:1px solid #e2e8f0}th{width
 .card .p{font-weight:700;color:var(--navy);margin-top:6px}
 footer{background:var(--navy);color:#cbd5e1;padding:36px 0;font-size:15px}footer a{color:var(--accent);text-decoration:none}
 @media(max-width:700px){.gal{grid-template-columns:1fr 1fr;gap:8px}.hero{padding:30px 0 26px}.bar nav a:not(.tel){display:none}.bar img{height:36px}.price{font-size:34px}.btn{flex:1}}
-header{display:none}body{background:#fff}
+:root{--accent-dark:#d97706;--g100:#f4f6f9;--g200:#e2e8f0;--g400:#94a3b8}
+#navbar{position:sticky;top:0;z-index:1000;background:var(--g100);border-bottom:2px solid var(--accent)}
+#navbar .ni{display:flex;align-items:center;padding:10px 24px;max-width:1400px;margin:0 auto}
+#navbar .nlogo img{height:52px;width:auto;display:block}
+#navbar .nl{display:flex;align-items:center;gap:2px;list-style:none;flex:1;padding-left:32px}
+#navbar .nl a{color:var(--navy);text-decoration:none;font-family:'Barlow Condensed',sans-serif;font-size:14.5px;font-weight:700;padding:7px 10px;border-radius:8px;letter-spacing:.02em;white-space:nowrap;transition:all .2s}
+#navbar .nl a:hover{color:var(--accent);background:rgba(245,158,11,.07)}
+#navbar .nr{margin-left:auto}
+#navbar .pb{display:flex;align-items:center;gap:6px;background:var(--accent);border:1.5px solid var(--accent);color:var(--navy);border-radius:6px;padding:8px 14px;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:13.5px;letter-spacing:.03em;text-decoration:none;box-shadow:0 2px 10px rgba(245,158,11,.3);white-space:nowrap}
+#navbar .pb:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
+#navbar .hb{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;border:0;background:none;margin-left:auto}
+#navbar .hb span{display:block;width:24px;height:2.5px;background:var(--navy);border-radius:2px}
+#mm{display:none;position:fixed;inset:0;z-index:2000;background:rgba(10,22,40,.5)}#mm.open{display:block}
+#mm .pnl{position:absolute;top:0;right:0;width:min(320px,85vw);height:100%;background:#fff;display:flex;flex-direction:column;overflow-y:auto}
+#mm .mh{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:2px solid var(--accent)}
+#mm .mh img{height:40px;width:auto}
+#mm .mx{border:0;background:var(--navy);color:#fff;width:36px;height:36px;border-radius:50%;font-size:16px;cursor:pointer}
+#mm .ml{display:flex;flex-direction:column;padding:8px 0;flex:1}
+#mm .ml a{color:var(--navy);text-decoration:none;font-family:'Barlow Condensed',sans-serif;font-size:17px;font-weight:700;letter-spacing:.02em;padding:14px 20px;border-bottom:1px solid var(--g200)}
+#mm .mp{margin:16px 20px 24px;background:var(--accent);color:var(--navy);text-align:center;text-decoration:none;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:18px;padding:14px;border-radius:8px}
+.sf{background:#060e1a;color:var(--g400);padding:60px 0 24px;border-top:3px solid var(--accent);font-size:14px}
+.sf .fw{max-width:1200px;margin:0 auto;padding:0 24px}
+.sf .fg{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px}
+.sf .fd{line-height:1.7;font-weight:300;max-width:280px;margin-top:14px}
+.sf .fa{margin-top:20px;line-height:1.9;font-weight:300}
+.sf .fa div{color:#fff;font-weight:500}
+.sf a{color:var(--g400);text-decoration:none}.sf a:hover{color:var(--accent)}
+.sf .fa a{color:var(--accent);display:block}
+.sf h4{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#fff;margin-bottom:20px}
+.sf ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.sf .fb{border-top:1px solid rgba(255,255,255,.08);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;font-size:13px}
+.sf .flogo{height:48px;width:auto;display:block;background:#fff;border-radius:8px;padding:4px 10px}
+.wasticky{position:fixed;bottom:28px;right:28px;z-index:999;background:#25d366;border-radius:40px;padding:14px 22px;display:flex;align-items:center;gap:10px;box-shadow:0 4px 20px rgba(37,211,102,.5);text-decoration:none;color:#fff;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:16px;letter-spacing:.03em;text-transform:uppercase}
+.wasticky .wi{font-size:24px;line-height:1}
+.mobile-cta-bar{display:none}
+@media(max-width:1100px){#navbar .pb{padding:6px 8px}}
+@media(max-width:968px){
+#navbar .nl,#navbar .nr{display:none}#navbar .hb{display:flex}#navbar .nlogo img{height:44px}#navbar .ni{padding:8px 16px}
+.sf .fg{grid-template-columns:1fr 1fr;gap:28px 20px;margin-bottom:28px}.sf .fg>:first-child{grid-column:1/-1}
+.sf .fb{flex-direction:column;align-items:flex-start;gap:10px}.sf li{padding:3px 0}
+.wasticky{display:none}
+.mobile-cta-bar{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:1500;border-top:1px solid rgba(10,22,40,.12);padding-bottom:env(safe-area-inset-bottom);background:var(--navy)}
+.mobile-cta-bar a{display:flex;align-items:center;justify-content:center;gap:8px;padding:15px 8px;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:16px;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;min-height:54px}
+.mobile-cta-call{background:var(--accent);color:var(--navy)}.mobile-cta-wa{background:#25d366;color:#fff}
+body{padding-bottom:calc(60px + env(safe-area-inset-bottom))}}
+@media(max-width:640px){.sf .fg{grid-template-columns:1fr 1fr}}
+
+#navbar{display:none}body{background:#fff}
 .topbar{background:var(--navy);display:flex;justify-content:space-between;align-items:center;padding:14px 24px}
 .back{color:#fff;text-decoration:none;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:14px;border:1px solid rgba(255,255,255,.25);border-radius:6px;padding:9px 14px;background:rgba(255,255,255,.06)}
 .tlogo{height:44px;width:auto;display:block;background:#fff;border-radius:8px;padding:4px 10px}
@@ -81,21 +128,24 @@ header{display:none}body{background:#fff}
 .sh{font-size:22px;color:var(--navy);margin:26px 0 10px}
 .pinfo table{max-width:none;margin:0 0 6px;border-radius:10px;overflow:hidden}
 .pinfo tr:nth-child(odd){background:var(--gray)}.pinfo td,.pinfo th{border:0;padding:11px 14px}
-.more{margin-top:24px;color:var(--mut);font-size:15px}
-.mbar{display:none}
+.more{margin-top:24px;color:var(--mut);font-size:15px}.more a{color:var(--navy);font-weight:600}
 #lb{position:fixed;inset:0;z-index:6000;background:rgba(4,9,18,.97);display:none;align-items:center;justify-content:center}#lb.open{display:flex}
 #lbimg{max-width:100vw;max-height:100vh;object-fit:contain}
 #lb .nv{width:54px;height:54px}#lb .nv.prev{left:14px}#lb .nv.next{right:14px}
 .lbback{position:absolute;top:14px;left:14px;z-index:3;background:var(--accent);color:var(--navy);border:0;border-radius:999px;padding:11px 18px;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:16px;letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
 #lb .cnt{right:auto;left:50%;transform:translateX(-50%);bottom:16px}.lblogo{position:absolute;left:14px;bottom:14px;height:30px;background:#fff;padding:4px 8px;border-radius:6px}
-@media(max-width:900px){.pgrid{grid-template-columns:1fr;gap:24px}.pwrap{padding:20px 16px 100px}.topbar{padding:10px 14px}.tlogo{height:34px}.back{font-size:12px;padding:8px 11px}
-.mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;border-top:2px solid var(--navy)}.mbar a{flex:1;text-align:center;padding:15px 8px;font-family:'Barlow Condensed',sans-serif;font-weight:800;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;font-size:17px}
-.m1{background:var(--accent);color:var(--navy)}.m2{background:#25d366;color:#fff}.pinfo .price{font-size:38px}.nv{width:40px;height:40px;font-size:28px}.ths{gap:6px}#lb .nv{width:44px;height:44px;font-size:30px}.lbback{font-size:14px;padding:10px 15px}}
+@media(max-width:900px){.pgrid{grid-template-columns:1fr;gap:24px}.pwrap{padding:20px 16px 100px}.topbar{padding:10px 14px}.tlogo{height:34px}.back{font-size:12px;padding:8px 11px}.pinfo .price{font-size:38px}.nv{width:40px;height:40px;font-size:28px}.ths{gap:6px}#lb .nv{width:44px;height:44px;font-size:30px}.lbback{font-size:14px;padding:10px 15px}}
 </style>
 </head>
 <body>
-<header><div class="bar"><a href="/"><img src="/logo.png" alt="B-Spaansen Heftrucks"></a>
-<nav><a href="/voorraad.html">Voorraad</a><a href="/bezoek-onze-locatie.html">Showroom</a><a href="/faq.html">Kennisbank</a><a class="tel" href="tel:+31629061612">+31 6 29061612</a></nav></div></header>
+<nav id="navbar"><div class="ni"><a class="nlogo" href="/"><img src="/logo.png" alt="B-Spaansen Heftrucks"></a>
+<ul class="nl"><li><a href="/">Home</a></li><li><a href="/#voorraad">Voorraad</a></li><li><a href="/heftruck-huren.html">Heftruck Huren</a></li><li><a href="/bezoek-onze-locatie.html">Showroom</a></li><li><a href="/heftruck-verkopen-inruilen.html">Verkopen / Inruilen</a></li><li><a href="/faq.html">Kennisbank</a></li><li><a href="/#contact">Contact</a></li></ul>
+<div class="nr"><a class="pb" href="tel:+31629061612" aria-label="Bel +31 6 29061612">📞 +31 6 29061612</a></div>
+<button class="hb" id="hb" type="button" aria-label="Menu openen"><span></span><span></span><span></span></button></div>
+<div id="mm"><div class="pnl"><div class="mh"><a href="/"><img src="/logo.png" alt="B-Spaansen"></a><button class="mx" id="mx" type="button" aria-label="Menu sluiten">✕</button></div>
+<div class="ml"><a href="/">🏠 Home</a><a href="/#voorraad">🏗️ Voorraad</a><a href="/heftruck-huren.html">⏱️ Heftruck Huren</a><a href="/bezoek-onze-locatie.html">🏭 Showroom</a><a href="/heftruck-verkopen-inruilen.html">🔄 Verkopen / Inruilen</a><a href="/faq.html">📚 Kennisbank</a><a href="/#contact">✉️ Contact</a></div>
+<a class="mp" href="tel:+31629061612">☎ +31 6 29061612</a></div></div></nav>
+<script>(function(){var m=document.getElementById('mm');function o(v){m.classList.toggle('open',v)}document.getElementById('hb').onclick=function(){o(true)};document.getElementById('mx').onclick=function(){o(false)};m.addEventListener('click',function(e){if(e.target===m)o(false)})})();</script>
 <div class="topbar"><a class="back" href="/voorraad.html">← Terug naar voorraad</a><a href="/"><img class="tlogo" src="/logo.png" alt="B-Spaansen Heftrucks"></a></div>
 <main class="pwrap"><div class="pgrid">
 <div class="pgwrap"><div class="pgmain" id="pgmain"><img class="pgm" src="https://lh3.googleusercontent.com/d/1eQ573slWrU_L7gh8BoD7WLSInvdhK9yo=w1200" alt="Doosan D25S-7 (2015) heftruck, foto 1" data-i="0" loading="eager"><img class="pgm" src="https://lh3.googleusercontent.com/d/1ien6BX35mLZgMOsRXIftdTvp1jsounNs=w1200" alt="Doosan D25S-7 (2015) heftruck, foto 2" data-i="1" loading="lazy" hidden><img class="pgm" src="https://lh3.googleusercontent.com/d/1h8Q0l3pZWDR-2_FHkEj82PkcMj-jsKAs=w1200" alt="Doosan D25S-7 (2015) heftruck, foto 3" data-i="2" loading="lazy" hidden><img class="pgm" src="https://lh3.googleusercontent.com/d/13qX0IzGkRPydW7Z4fn24E6aZaG4jjbrG=w1200" alt="Doosan D25S-7 (2015) heftruck, foto 4" data-i="3" loading="lazy" hidden><button type="button" class="nv prev" aria-label="Vorige foto">‹</button><button type="button" class="nv next" aria-label="Volgende foto">›</button><span class="cnt"></span><img class="pglogo" src="/logo.png" alt="B-Spaansen"></div><div class="ths"><button type="button" class="th on" data-i="0" aria-label="Foto 1"><img src="https://lh3.googleusercontent.com/d/1eQ573slWrU_L7gh8BoD7WLSInvdhK9yo=w1200" alt="Doosan D25S-7 (2015) heftruck, foto 1" loading="lazy"></button><button type="button" class="th" data-i="1" aria-label="Foto 2"><img src="https://lh3.googleusercontent.com/d/1ien6BX35mLZgMOsRXIftdTvp1jsounNs=w1200" alt="Doosan D25S-7 (2015) heftruck, foto 2" loading="lazy"></button><button type="button" class="th" data-i="2" aria-label="Foto 3"><img src="https://lh3.googleusercontent.com/d/1h8Q0l3pZWDR-2_FHkEj82PkcMj-jsKAs=w1200" alt="Doosan D25S-7 (2015) heftruck, foto 3" loading="lazy"></button><button type="button" class="th" data-i="3" aria-label="Foto 4"><img src="https://lh3.googleusercontent.com/d/13qX0IzGkRPydW7Z4fn24E6aZaG4jjbrG=w1200" alt="Doosan D25S-7 (2015) heftruck, foto 4" loading="lazy"></button></div></div>
@@ -109,7 +159,7 @@ header{display:none}body{background:#fff}
 <h2 class="sh">Specificaties</h2><table><tr><th>Merk</th><td>Doosan</td></tr><tr><th>Type</th><td>D25S-7</td></tr><tr><th>Bouwjaar</th><td>2015</td></tr><tr><th>Hefvermogen</th><td>2.500 kg</td></tr><tr><th>Brandstof / aandrijving</th><td>Diesel</td></tr><tr><th>Mast</th><td>Triplex</td></tr><tr><th>Status</th><td>Beschikbaar</td></tr></table>
 <p class="more">Zoek je iets anders? Bekijk de <a href="/voorraad.html">complete voorraad</a> of lees de <a href="/faq.html">kennisbank</a>. Transport door heel Nederland is bespreekbaar. Heftruck inruilen? <a href="/heftruck-verkopen-inruilen.html">Lees hoe het werkt</a>.</p>
 </div></div></main>
-<div class="mbar"><a class="m1" href="tel:+31629061612">📞 Bel</a><a class="m2" href="https://wa.me/31629061612?text=Hallo%2C%20ik%20heb%20interesse%20in%20de%20Doosan%20D25S-7%20%282015%29%20%28zie%20b-spaansen.nl/heftruck/doosan-d25s-7-2015.html%29." target="_blank" rel="noopener">💬 WhatsApp</a></div>
+<div class="mobile-cta-bar" role="navigation" aria-label="Snel contact"><a href="tel:+31629061612" class="mobile-cta-call"><span>📞</span><span>+31 6 29061612</span></a><a href="https://wa.me/31629061612?text=Hallo%2C%20ik%20heb%20interesse%20in%20de%20Doosan%20D25S-7%20%282015%29%20%28zie%20b-spaansen.nl/heftruck/doosan-d25s-7-2015.html%29." target="_blank" rel="noopener" class="mobile-cta-wa"><span>💬</span><span>WhatsApp</span></a></div>
 <div id="lb" role="dialog" aria-modal="true" aria-label="Foto vergroten"><button type="button" class="lbback">← Terug naar advertentie</button><button type="button" class="nv prev" aria-label="Vorige foto">‹</button><img id="lbimg" alt=""><button type="button" class="nv next" aria-label="Volgende foto">›</button><span class="cnt" id="lbcnt"></span><img class="lblogo" src="/logo.png" alt="B-Spaansen"></div>
 <script>
 (function(){var m=[].slice.call(document.querySelectorAll('.pgm')),th=[].slice.call(document.querySelectorAll('.th')),n=m.length,i=0;if(!n)return;
@@ -123,9 +173,14 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')close();if(e
 var x0=null;[document.getElementById('pgmain'),lb].forEach(function(el){el.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});el.addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(d)>45)show(d<0?i+1:i-1)},{passive:true})});
 show(0)})();
 </script>
-<footer><div class="wrap"><strong style="color:#fff">B-Spaansen In- en Verkoop Heftrucks</strong><br>
-Schelphorst 22, A1 · 1771 SL Wieringerwerf<br>
-<a href="tel:+31629061612">+31 6 29061612</a> · <a href="mailto:Barryspaansen@gmail.com">Barryspaansen@gmail.com</a><br>
-Open donderdag t/m zondag, 08:00 – 19:00<br><br>
-<a href="/">Home</a> · <a href="/voorraad.html">Voorraad</a> · <a href="/faq.html">Kennisbank</a> · <a href="/bezoek-onze-locatie.html">Showroom</a><br><a href="/heftruck-kopen-gids.html">Koopgids</a> · <a href="/gebruikte-heftruck-kopen.html">Heftruck kopen</a> · <a href="/heftruck-verkopen-inruilen.html">Verkopen of inruilen</a> · <a href="/heftruck-huren.html">Heftruck huren</a> · <a href="/heftruckdealer-noord-holland.html">Dealer Noord-Holland</a></div></footer>
+<footer class="sf"><div class="fw"><div class="fg"><div>
+<a href="/"><img class="flogo" src="/logo.png" alt="B-Spaansen Heftrucks"></a>
+<p class="fd">Specialist in de inkoop en verkoop van gebruikte heftrucks. Betrouwbaar, eerlijk en persoonlijk.</p>
+<div class="fa"><div>Schelphorst 22, A1</div><div>1771 SL Wieringerwerf</div><a href="tel:+31629061612">+31 6 29061612</a><a href="mailto:Barryspaansen@gmail.com">Barryspaansen@gmail.com</a></div></div>
+<div><h4>Navigatie</h4><ul><li><a href="/">Home</a></li><li><a href="/#voorraad">Voorraad</a></li><li><a href="/voorraad.html">Voorraad-overzicht</a></li><li><a href="/gebruikte-heftruck-kopen.html">Gebruikte heftruck kopen</a></li><li><a href="/heftruck-verkopen-inruilen.html">Verkopen of inruilen</a></li><li><a href="/heftruck-huren.html">Heftruck huren</a></li><li><a href="/heftruckdealer-noord-holland.html">Dealer Noord-Holland</a></li><li><a href="/heftruck-kopen-gids.html">Heftruck koopgids</a></li><li><a href="/faq.html">Kennisbank</a></li><li><a href="/#contact">Contact</a></li></ul></div>
+<div><h4>Aanbod</h4><ul><li><a href="/#voorraad">Elektrische heftrucks</a></li><li><a href="/#voorraad">Dieselheftrucks</a></li><li><a href="/#voorraad">Gasheftrucks</a></li><li><a href="/#voorraad">Reachtrucks</a></li><li><a href="/#voorraad">Pallettransporters</a></li></ul></div>
+<div><h4>Diensten</h4><ul><li><a href="/heftruck-verkopen-inruilen.html">Heftruck verkopen</a></li><li><a href="/heftruck-verkopen-inruilen.html">Heftruck inruilen</a></li><li><a href="/heftruck-huren.html">Heftruck huren</a></li><li><a href="/bezoek-onze-locatie.html">Showroom</a></li><li><a href="/#contact">Advies op maat</a></li></ul></div></div>
+<div class="fb"><span>© 2026 B-Spaansen In- en Verkoop Heftrucks · Alle rechten voorbehouden</span><span>Open donderdag t/m zondag, 08:00 – 19:00</span></div></div></footer>
+
+
 </body></html>

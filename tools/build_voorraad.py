@@ -1,11 +1,13 @@
 # -*- coding: utf-8 -*-
 """Genereert statische HTML uit voorraad.csv: voorraad.html, heftruck/<slug>.html en sitemap.xml.
 Draait automatisch in de GitHub Action na elke sheet-sync. Doel: voorraad leesbaar voor zoek- en AI-crawlers."""
-import csv, io, json, os, re, html, glob, datetime, unicodedata
+import sys, csv, io, json, os, re, html, glob, datetime, unicodedata
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 BASE = 'https://b-spaansen.nl'
 TODAY = datetime.date.today().isoformat()
 e = html.escape
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import sitechrome as sc
 WA = 'https://wa.me/31629061612?text='
 
 def num(v):
@@ -96,7 +98,7 @@ footer{background:var(--navy);color:#cbd5e1;padding:36px 0;font-size:15px}footer
 @media(max-width:700px){.gal{grid-template-columns:1fr 1fr;gap:8px}.hero{padding:30px 0 26px}.bar nav a:not(.tel){display:none}.bar img{height:36px}.price{font-size:34px}.btn{flex:1}}"""
 
 TRUCK_CSS = """
-header{display:none}body{background:#fff}
+#navbar{display:none}body{background:#fff}
 .topbar{background:var(--navy);display:flex;justify-content:space-between;align-items:center;padding:14px 24px}
 .back{color:#fff;text-decoration:none;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:14px;border:1px solid rgba(255,255,255,.25);border-radius:6px;padding:9px 14px;background:rgba(255,255,255,.06)}
 .tlogo{height:44px;width:auto;display:block;background:#fff;border-radius:8px;padding:4px 10px}
@@ -125,16 +127,13 @@ header{display:none}body{background:#fff}
 .sh{font-size:22px;color:var(--navy);margin:26px 0 10px}
 .pinfo table{max-width:none;margin:0 0 6px;border-radius:10px;overflow:hidden}
 .pinfo tr:nth-child(odd){background:var(--gray)}.pinfo td,.pinfo th{border:0;padding:11px 14px}
-.more{margin-top:24px;color:var(--mut);font-size:15px}
-.mbar{display:none}
+.more{margin-top:24px;color:var(--mut);font-size:15px}.more a{color:var(--navy);font-weight:600}
 #lb{position:fixed;inset:0;z-index:6000;background:rgba(4,9,18,.97);display:none;align-items:center;justify-content:center}#lb.open{display:flex}
 #lbimg{max-width:100vw;max-height:100vh;object-fit:contain}
 #lb .nv{width:54px;height:54px}#lb .nv.prev{left:14px}#lb .nv.next{right:14px}
 .lbback{position:absolute;top:14px;left:14px;z-index:3;background:var(--accent);color:var(--navy);border:0;border-radius:999px;padding:11px 18px;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:16px;letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
 #lb .cnt{right:auto;left:50%;transform:translateX(-50%);bottom:16px}.lblogo{position:absolute;left:14px;bottom:14px;height:30px;background:#fff;padding:4px 8px;border-radius:6px}
-@media(max-width:900px){.pgrid{grid-template-columns:1fr;gap:24px}.pwrap{padding:20px 16px 100px}.topbar{padding:10px 14px}.tlogo{height:34px}.back{font-size:12px;padding:8px 11px}
-.mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;border-top:2px solid var(--navy)}.mbar a{flex:1;text-align:center;padding:15px 8px;font-family:'Barlow Condensed',sans-serif;font-weight:800;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;font-size:17px}
-.m1{background:var(--accent);color:var(--navy)}.m2{background:#25d366;color:#fff}.pinfo .price{font-size:38px}.nv{width:40px;height:40px;font-size:28px}.ths{gap:6px}#lb .nv{width:44px;height:44px;font-size:30px}.lbback{font-size:14px;padding:10px 15px}}
+@media(max-width:900px){.pgrid{grid-template-columns:1fr;gap:24px}.pwrap{padding:20px 16px 100px}.topbar{padding:10px 14px}.tlogo{height:34px}.back{font-size:12px;padding:8px 11px}.pinfo .price{font-size:38px}.nv{width:40px;height:40px;font-size:28px}.ths{gap:6px}#lb .nv{width:44px;height:44px;font-size:30px}.lbback{font-size:14px;padding:10px 15px}}
 """
 
 LANDING = ['gebruikte-heftruck-kopen', 'heftruck-verkopen-inruilen', 'heftruck-huren', 'heftruckdealer-noord-holland', 'heftruck-kopen-gids']
@@ -160,17 +159,14 @@ def shell(title, desc, canonical, ld, body, og_img=None, extra_css=''):
 <meta property="og:image" content="{og_img or BASE + '/logo.png'}">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
-<style>{CSS}{extra_css}</style>
+<style>{CSS}{sc.CSS}{extra_css}</style>
 </head>
 <body>
-<header><div class="bar"><a href="/"><img src="/logo.png" alt="B-Spaansen Heftrucks"></a>
-<nav><a href="/voorraad.html">Voorraad</a><a href="/bezoek-onze-locatie.html">Showroom</a><a href="/faq.html">Kennisbank</a><a class="tel" href="tel:+31629061612">+31 6 29061612</a></nav></div></header>
+{sc.nav()}
 {body}
-<footer><div class="wrap"><strong style="color:#fff">B-Spaansen In- en Verkoop Heftrucks</strong><br>
-Schelphorst 22, A1 · 1771 SL Wieringerwerf<br>
-<a href="tel:+31629061612">+31 6 29061612</a> · <a href="mailto:Barryspaansen@gmail.com">Barryspaansen@gmail.com</a><br>
-Open donderdag t/m zondag, 08:00 – 19:00<br><br>
-<a href="/">Home</a> · <a href="/voorraad.html">Voorraad</a> · <a href="/faq.html">Kennisbank</a> · <a href="/bezoek-onze-locatie.html">Showroom</a><br><a href="/heftruck-kopen-gids.html">Koopgids</a> · <a href="/gebruikte-heftruck-kopen.html">Heftruck kopen</a> · <a href="/heftruck-verkopen-inruilen.html">Verkopen of inruilen</a> · <a href="/heftruck-huren.html">Heftruck huren</a> · <a href="/heftruckdealer-noord-holland.html">Dealer Noord-Holland</a></div></footer>
+{sc.footer()}
+{'' if 'mobile-cta-bar' in body else sc.mbar()}
+{'' if 'pgmain' in body else sc.sticky()}
 </body></html>'''
 
 SELLER = {"@type": "AutoDealer", "name": "B-Spaansen In- en Verkoop Heftrucks", "url": BASE + "/", "telephone": "+31629061612",
@@ -245,7 +241,7 @@ def truck_page(t):
 <h2 class="sh">Specificaties</h2><table>{''.join(f'<tr><th>{e(k)}</th><td>{e(v)}</td></tr>' for k, v in specs)}</table>
 <p class="more">Zoek je iets anders? Bekijk de <a href="/voorraad.html">complete voorraad</a> of lees de <a href="/faq.html">kennisbank</a>. Transport door heel Nederland is bespreekbaar. Heftruck inruilen? <a href="/heftruck-verkopen-inruilen.html">Lees hoe het werkt</a>.</p>
 </div></div></main>
-<div class="mbar"><a class="m1" href="tel:+31629061612">📞 Bel</a><a class="m2" href="{WA}{quote(msg)}" target="_blank" rel="noopener">💬 WhatsApp</a></div>
+{sc.mbar(WA + quote(msg))}
 <div id="lb" role="dialog" aria-modal="true" aria-label="Foto vergroten"><button type="button" class="lbback">← Terug naar advertentie</button><button type="button" class="nv prev" aria-label="Vorige foto">‹</button><img id="lbimg" alt=""><button type="button" class="nv next" aria-label="Volgende foto">›</button><span class="cnt" id="lbcnt"></span><img class="lblogo" src="/logo.png" alt="B-Spaansen"></div>
 <script>
 (function(){{var m=[].slice.call(document.querySelectorAll('.pgm')),th=[].slice.call(document.querySelectorAll('.th')),n=m.length,i=0;if(!n)return;
