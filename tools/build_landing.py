@@ -87,10 +87,14 @@ def build():
         [('Supralift: wat kost een tweedehands vorkheftruck', SUP)], ts)
     # 2. VERKOPEN / INRUILEN
     out['heftruck-verkopen-inruilen'] = page('heftruck-verkopen-inruilen',
-        'Heftruck verkopen of inruilen | B-Spaansen koopt gebruikte heftrucks in',
-        'Je gebruikte heftruck verkopen of inruilen? B-Spaansen in Wieringerwerf koopt heftrucks in. Stuur merk, type, bouwjaar, uren en foto\'s en ontvang een eerlijk bod.',
-        'Heftruck verkopen', 'of inruilen', 'B-Spaansen koopt gebruikte heftrucks in en neemt machines in ruil',
+        'Heftruck verkopen of inruilen? Eerlijke taxatie | B-Spaansen',
+        'Uw heftruck verkopen of inruilen? Eerlijk bod, snelle afhandeling en ophalen mogelijk. Stuur foto\'s en ontvang een prijsindicatie van B-Spaansen.',
+        'Heftruck verkopen of inruilen:', 'eerlijk bod, snel geregeld', 'B-Spaansen koopt gebruikte heftrucks in en neemt machines in ruil',
         f'''<div class="answer"><strong>Waar kan ik mijn gebruikte heftruck verkopen?</strong> Bij B-Spaansen Heftrucks in Wieringerwerf. Wij kopen gebruikte heftrucks in en nemen ze ook in ruil. Stuur merk, type, bouwjaar, draaiuren en foto&#39;s via <a href="{wa('Hallo, ik wil mijn heftruck verkopen of inruilen. Merk/type/bouwjaar/uren: ')}" target="_blank" rel="noopener">WhatsApp</a> of het <a href="/#contact">contactformulier</a>, dan nemen we contact op voor een eerlijk bod.</div>
+<h2>Eerlijke taxatie</h2><p>Wij beoordelen uw heftruck op merk, type, bouwjaar, draaiuren, onderhoudsstaat en marktvraag en leggen uit hoe ons bod tot stand komt. Wij kopen diesel-, LPG- en elektrische heftrucks in, onder andere van Toyota, Hyster en Doosan.</p>
+<h2>Snel een bod</h2><p>Stuur ons foto&#39;s, het merk, type en bouwjaar via WhatsApp of het formulier. Wij reageren snel met een prijsindicatie. Past die bij uw verwachting, dan plannen we een afspraak.</p>
+<h2>Snelle afhandeling en direct ophalen</h2><p>Zijn we het eens, dan regelen we de afhandeling snel. Op afspraak halen we de heftruck bij u op, zodat hij niet onnodig stilstaat. Dat scheelt tijd en transportkosten.</p>
+<h2>Voor wie?</h2><p>Voor bedrijven in logistiek, bouw, productie, landbouw en groothandel die een heftruck vervangen of afstoten, in Noord-Holland en daarbuiten.</p>
 <h2>Zo werkt het</h2>
 {ol(['<strong>Stuur de gegevens:</strong> merk, type, bouwjaar, draaiuren, hefvermogen en aandrijving, plus foto&#39;s van de machine (voor, zij, mast, cabine, typeplaatje en eventuele gebreken).',
      '<strong>Wij beoordelen en doen een bod:</strong> we nemen contact met je op. Bij twijfel kijken we de machine ter plaatse of in Wieringerwerf na.',
