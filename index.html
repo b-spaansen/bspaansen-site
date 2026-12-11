@@ -617,6 +617,11 @@
     .rev-badge .rb-stars { color:#fbbc04; font-size:24px; letter-spacing:2px; line-height:1; }
     .rev-badge .rb-count { font-size:14px; color:var(--gray-600); text-decoration:underline; text-underline-offset:3px; }
     @media (max-width:480px) { .rev-badge { width:100%; padding:16px 18px 14px; } .rev-badge .rb-logo { height:30px; } }
+    /* Advertentiepagina: navigatiebalk blijft zichtbaar */
+    #productPage.product-page { top:var(--navh,74px); z-index:990; }
+    .product-topbar { display:none !important; }
+    .product-wrap { padding-top:28px; }
+    body.pp-open .whatsapp-sticky { display:none !important; }
     /* LIGHTBOX */
     #lightbox { position:fixed; inset:0; z-index:6000; background:rgba(4,9,18,.97); display:none; align-items:center; justify-content:center; touch-action:pan-y; }
     #lightbox.open { display:flex; }
@@ -3291,6 +3296,8 @@ function renderProductPage(truck) {
   // bewaar foto-labels voor de galerij-wissel
   productPagePhotos = d.fotos; pgIdx = 0;
 
+  document.documentElement.style.setProperty('--navh', document.getElementById('navbar').offsetHeight + 'px');
+  document.body.classList.add('pp-open');
   document.getElementById('productPage').classList.add('open');
   document.body.style.overflow = 'hidden';
   window.scrollTo(0, 0);
@@ -3360,6 +3367,7 @@ function closeProductPage() {
 
 function hideProductPage() {
   document.getElementById('productPage').classList.remove('open');
+  document.body.classList.remove('pp-open');
   document.body.style.overflow = '';
 }
 
