@@ -1280,7 +1280,7 @@
       </div>
       <h1 class="hero-title">
         <span data-i18n="heroTitle1">Op zoek naar een heftruck?</span>
-        <em data-i18n="heroTitle2">Heftrucks te koop bij B-Spaansen</em>
+        <em data-i18n="heroTitle2">Heftrucks te koop bij <span style="white-space:nowrap">B-Spaansen</span></em>
       </h1>
       <p class="hero-desc" data-i18n="heroDesc">Kopen, huren of inruilen — persoonlijk advies, scherpe prijzen en snelle levering door heel Nederland.</p>
       <div class="hero-actions">
@@ -2946,6 +2946,7 @@ function applyTranslations() {
     const val = getT(key);
     if (val) {
       if (key === 'whyTitle') el.innerHTML = val.replace(/B-Spaansen\s*\?/, '<span style="white-space:nowrap">B-Spaansen&nbsp;?</span>');
+      else if (key === 'heroTitle2' && /B-Spaansen/.test(val)) el.innerHTML = val.replace(/B-Spaansen/, '<span style="white-space:nowrap">B-Spaansen</span>');
       else el.textContent = val;
     }
   });
