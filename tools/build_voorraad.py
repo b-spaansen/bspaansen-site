@@ -98,11 +98,11 @@ footer{background:var(--navy);color:#cbd5e1;padding:36px 0;font-size:15px}footer
 @media(max-width:700px){.gal{grid-template-columns:1fr 1fr;gap:8px}.hero{padding:30px 0 26px}.bar nav a:not(.tel){display:none}.bar img{height:36px}.price{font-size:34px}.btn{flex:1}}"""
 
 TRUCK_CSS = """
-#navbar{display:none}body{background:#fff}
+body{background:#fff}
 .topbar{background:var(--navy);display:flex;justify-content:space-between;align-items:center;padding:14px 24px}
 .back{color:#fff;text-decoration:none;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:14px;border:1px solid rgba(255,255,255,.25);border-radius:6px;padding:9px 14px;background:rgba(255,255,255,.06)}
 .tlogo{height:44px;width:auto;display:block;background:#fff;border-radius:8px;padding:4px 10px}
-.pwrap{max-width:1200px;margin:0 auto;padding:36px 24px 90px}
+.pwrap{max-width:1200px;margin:0 auto;padding:28px 24px 70px}
 .pgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:start}
 .pgmain{position:relative;aspect-ratio:4/3;background:#e9edf3;border-radius:10px;overflow:hidden;cursor:zoom-in;display:flex;align-items:center;justify-content:center}
 .pgm{width:100%;height:100%;object-fit:contain;display:block}.pgm[hidden]{display:none}
@@ -228,8 +228,7 @@ def truck_page(t):
     meta = ' · '.join(x for x in [f"Bouwjaar {t['year']}" if t['year'] else '', t['brand'], f"{fmt(t['hef'])} kg" if t['hef'] else '', f"{fmt(t['uren'])} uur" if t['uren'] else ''] if x)
     wa_btn = f'<a class="cta wa" href="{WA}{quote(msg)}" target="_blank" rel="noopener">💬 WhatsApp naar beschikbaarheid</a>'
     tel_btn = '<a class="cta tel" href="tel:+31629061612">📞 +31 6 29061612</a>'
-    body = f'''<div class="topbar"><a class="back" href="/voorraad.html">← Terug naar voorraad</a><a href="/"><img class="tlogo" src="/logo.png" alt="B-Spaansen Heftrucks"></a></div>
-<main class="pwrap"><div class="pgrid">
+    body = f'''<main class="pwrap"><div class="pgrid">
 {gallery}
 <div class="pinfo">
 <div class="crumbs2"><a href="/">Home</a> › <a href="/voorraad.html">Voorraad</a> › {e(name)}</div>
