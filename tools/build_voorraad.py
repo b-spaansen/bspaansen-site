@@ -95,6 +95,48 @@ td,th{text-align:left;padding:10px 12px;border-bottom:1px solid #e2e8f0}th{width
 footer{background:var(--navy);color:#cbd5e1;padding:36px 0;font-size:15px}footer a{color:var(--accent);text-decoration:none}
 @media(max-width:700px){.gal{grid-template-columns:1fr 1fr;gap:8px}.hero{padding:30px 0 26px}.bar nav a:not(.tel){display:none}.bar img{height:36px}.price{font-size:34px}.btn{flex:1}}"""
 
+TRUCK_CSS = """
+header{display:none}body{background:#fff}
+.topbar{background:var(--navy);display:flex;justify-content:space-between;align-items:center;padding:14px 24px}
+.back{color:#fff;text-decoration:none;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:14px;border:1px solid rgba(255,255,255,.25);border-radius:6px;padding:9px 14px;background:rgba(255,255,255,.06)}
+.tlogo{height:44px;width:auto;display:block;background:#fff;border-radius:8px;padding:4px 10px}
+.pwrap{max-width:1200px;margin:0 auto;padding:36px 24px 90px}
+.pgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:start}
+.pgmain{position:relative;aspect-ratio:4/3;background:#e9edf3;border-radius:10px;overflow:hidden;cursor:zoom-in;display:flex;align-items:center;justify-content:center}
+.pgm{width:100%;height:100%;object-fit:contain;display:block}.pgm[hidden]{display:none}
+.pglogo{position:absolute;left:12px;bottom:12px;height:30px;background:#fff;padding:3px 8px;border-radius:6px;pointer-events:none}
+.nv{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.94);color:var(--navy);font-size:32px;line-height:1;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0 0 4px;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.nv.prev{left:12px}.nv.next{right:12px}
+.cnt{position:absolute;right:12px;bottom:12px;background:rgba(10,22,40,.85);color:#fff;font-size:13px;font-weight:600;padding:4px 11px;border-radius:12px}
+.chip{position:absolute;top:12px;right:12px;background:var(--accent);color:var(--navy);font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:20px;padding:5px 14px;border-radius:4px;z-index:2}
+.pgmain .sold-sticker{z-index:2}
+.ths{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
+.th{border:2px solid transparent;border-radius:6px;overflow:hidden;background:#e9edf3;aspect-ratio:4/3;padding:0;cursor:pointer}.th.on{border-color:var(--accent)}
+.th img{width:100%;height:100%;object-fit:contain;display:block}
+.crumbs2{font-size:13px;color:#94a3b8;margin-bottom:10px}.crumbs2 a{color:#94a3b8}
+.ptitle{font-family:'Barlow',sans-serif;font-weight:800;font-size:clamp(30px,4.4vw,46px);line-height:1.08;color:var(--navy);letter-spacing:-.01em}
+.pmeta{color:var(--mut);margin:8px 0 14px;font-size:17px}
+.pinfo .price{font-size:46px}
+.icard{background:var(--gray);border-radius:12px;padding:22px;margin:22px 0 28px}
+.icard h2{font-size:21px;color:var(--navy)}.icard p{color:var(--mut);font-size:15px;margin:4px 0 14px}
+.ctas{display:flex;gap:10px;flex-wrap:wrap}
+.cta{flex:1 1 200px;display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;text-decoration:none;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:16px;padding:15px 16px;border-radius:8px;color:#fff}
+.cta.wa{background:#25d366}.cta.tel{background:var(--navy)}.cta.ghost{background:var(--accent);color:var(--navy);flex-basis:100%}
+.sh{font-size:22px;color:var(--navy);margin:26px 0 10px}
+.pinfo table{max-width:none;margin:0 0 6px;border-radius:10px;overflow:hidden}
+.pinfo tr:nth-child(odd){background:var(--gray)}.pinfo td,.pinfo th{border:0;padding:11px 14px}
+.more{margin-top:24px;color:var(--mut);font-size:15px}
+.mbar{display:none}
+#lb{position:fixed;inset:0;z-index:6000;background:rgba(4,9,18,.97);display:none;align-items:center;justify-content:center}#lb.open{display:flex}
+#lbimg{max-width:100vw;max-height:100vh;object-fit:contain}
+#lb .nv{width:54px;height:54px}#lb .nv.prev{left:14px}#lb .nv.next{right:14px}
+.lbback{position:absolute;top:14px;left:14px;z-index:3;background:var(--accent);color:var(--navy);border:0;border-radius:999px;padding:11px 18px;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:16px;letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
+#lb .cnt{right:auto;left:50%;transform:translateX(-50%);bottom:16px}.lblogo{position:absolute;left:14px;bottom:14px;height:30px;background:#fff;padding:4px 8px;border-radius:6px}
+@media(max-width:900px){.pgrid{grid-template-columns:1fr;gap:24px}.pwrap{padding:20px 16px 100px}.topbar{padding:10px 14px}.tlogo{height:34px}.back{font-size:12px;padding:8px 11px}
+.mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;border-top:2px solid var(--navy)}.mbar a{flex:1;text-align:center;padding:15px 8px;font-family:'Barlow Condensed',sans-serif;font-weight:800;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;font-size:17px}
+.m1{background:var(--accent);color:var(--navy)}.m2{background:#25d366;color:#fff}.pinfo .price{font-size:38px}.nv{width:40px;height:40px;font-size:28px}.ths{gap:6px}#lb .nv{width:44px;height:44px;font-size:30px}.lbback{font-size:14px;padding:10px 15px}}
+"""
+
 LANDING = ['gebruikte-heftruck-kopen', 'heftruck-verkopen-inruilen', 'heftruck-huren', 'heftruckdealer-noord-holland', 'heftruck-kopen-gids']
 
 def shell(title, desc, canonical, ld, body, og_img=None, extra_css=''):
@@ -178,22 +220,46 @@ def truck_page(t):
              if t['prijs'] else '<div class="price" style="font-size:28px">Prijs op aanvraag</div>')
     msg = f"Hallo, ik heb interesse in de {name} (zie b-spaansen.nl/heftruck/{t['slug']}.html)."
     from urllib.parse import quote
-    body = f'''<section class="hero"><div class="wrap">
-<div class="crumbs"><a href="/">Home</a> › <a href="/voorraad.html">Voorraad</a> › {e(name)}</div>
-{'<span class="badge">Gereserveerd</span><br>' if t['status'] == 'gereserveerd' else ''}
-<h1>{e(t['merk'])} <em>{e(t['type'])}</em>{' · ' + str(t['year']) if t['year'] else ''}</h1>
-<p class="sub">{'Gebruikte heftruck' if t['hef'] else 'Te koop bij B-Spaansen'}{' · ' + e(t['brand']) if t['brand'] else ''}{' · ' + fmt(t['hef']) + ' kg' if t['hef'] else ''}</p></div></section>
-<main><div class="wrap">
-<div class="gal">{gal}</div>
+    fot = t['fotos']
+    alt = lambda i: f"{name}{' heftruck' if t['hef'] else ''}, foto {i}"
+    main = ''.join(f'<img class="pgm" src="{e(p)}" alt="{e(alt(i))}" data-i="{i-1}" loading="{"eager" if i == 1 else "lazy"}"{"" if i == 1 else " hidden"}>' for i, p in enumerate(fot, 1))
+    thumbs = ''.join(f'<button type="button" class="th{" on" if i == 1 else ""}" data-i="{i-1}" aria-label="Foto {i}"><img src="{e(p)}" alt="{e(alt(i))}" loading="lazy"></button>' for i, p in enumerate(fot, 1))
+    sticker = '<span class="sold-sticker">Verkocht</span>' if t['status'] == 'verkocht' else ''
+    chip = '<span class="chip">Verkocht</span>' if t['status'] == 'verkocht' else ('<span class="chip">Gereserveerd</span>' if t['status'] == 'gereserveerd' else '')
+    nav = '<button type="button" class="nv prev" aria-label="Vorige foto">‹</button><button type="button" class="nv next" aria-label="Volgende foto">›</button><span class="cnt"></span>' if len(fot) > 1 else ''
+    gallery = (f'<div class="pgwrap"><div class="pgmain" id="pgmain">{main}{sticker}{chip}{nav}<img class="pglogo" src="/logo.png" alt="B-Spaansen"></div>'
+               + (f'<div class="ths">{thumbs}</div>' if len(fot) > 1 else '') + '</div>') if fot else ''
+    meta = ' · '.join(x for x in [f"Bouwjaar {t['year']}" if t['year'] else '', t['brand'], f"{fmt(t['hef'])} kg" if t['hef'] else '', f"{fmt(t['uren'])} uur" if t['uren'] else ''] if x)
+    wa_btn = f'<a class="cta wa" href="{WA}{quote(msg)}" target="_blank" rel="noopener">💬 WhatsApp naar beschikbaarheid</a>'
+    tel_btn = '<a class="cta tel" href="tel:+31629061612">📞 +31 6 29061612</a>'
+    body = f'''<div class="topbar"><a class="back" href="/voorraad.html">← Terug naar voorraad</a><a href="/"><img class="tlogo" src="/logo.png" alt="B-Spaansen Heftrucks"></a></div>
+<main class="pwrap"><div class="pgrid">
+{gallery}
+<div class="pinfo">
+<div class="crumbs2"><a href="/">Home</a> › <a href="/voorraad.html">Voorraad</a> › {e(name)}</div>
+<h1 class="ptitle">{e(t['merk'])} {e(t['type'])}{' ' + str(t['year']) if t['year'] else ''}</h1>
+<p class="pmeta">{e(meta)}</p>
 {price}
-<table>{''.join(f'<tr><th>{e(k)}</th><td>{e(v)}</td></tr>' for k, v in specs)}</table>
-<div class="desc">{paras}</div>
-<div class="btns"><a class="btn" href="/#contact">Vraag aan of plan bezichtiging</a>
-<a class="btn wa" href="{WA}{quote(msg)}" target="_blank" rel="noopener">WhatsApp</a>
-<a class="btn" style="background:#e2e8f0" href="tel:+31629061612">Bel +31 6 29061612</a></div>
-<p style="color:var(--mut);font-size:15px">Zoek je iets anders? Bekijk de <a href="/voorraad.html">complete voorraad</a> of lees de <a href="/faq.html">kennisbank</a>. Transport door heel Nederland is bespreekbaar.</p>
-</div></main>'''
-    page = shell((f"{name} te koop – gebruikte heftruck | B-Spaansen" if t['hef'] else f"{name} te koop | B-Spaansen"), desc, f"{BASE}/heftruck/{t['slug']}.html", [ld, crumbs], body, t['fotos'][0] if t['fotos'] else None)
+<div class="icard"><h2>Interesse in deze {kind(t)}?</h2><p>Neem direct contact op — wij reageren snel en persoonlijk.</p><div class="ctas">{wa_btn}{tel_btn}<a class="cta ghost" href="/#contact">Plan een bezichtiging</a></div></div>
+<h2 class="sh">Beschrijving</h2><div class="desc">{paras}</div>
+<h2 class="sh">Specificaties</h2><table>{''.join(f'<tr><th>{e(k)}</th><td>{e(v)}</td></tr>' for k, v in specs)}</table>
+<p class="more">Zoek je iets anders? Bekijk de <a href="/voorraad.html">complete voorraad</a> of lees de <a href="/faq.html">kennisbank</a>. Transport door heel Nederland is bespreekbaar. Heftruck inruilen? <a href="/heftruck-verkopen-inruilen.html">Lees hoe het werkt</a>.</p>
+</div></div></main>
+<div class="mbar"><a class="m1" href="tel:+31629061612">📞 Bel</a><a class="m2" href="{WA}{quote(msg)}" target="_blank" rel="noopener">💬 WhatsApp</a></div>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Foto vergroten"><button type="button" class="lbback">← Terug naar advertentie</button><button type="button" class="nv prev" aria-label="Vorige foto">‹</button><img id="lbimg" alt=""><button type="button" class="nv next" aria-label="Volgende foto">›</button><span class="cnt" id="lbcnt"></span><img class="lblogo" src="/logo.png" alt="B-Spaansen"></div>
+<script>
+(function(){{var m=[].slice.call(document.querySelectorAll('.pgm')),th=[].slice.call(document.querySelectorAll('.th')),n=m.length,i=0;if(!n)return;
+var lb=document.getElementById('lb'),li=document.getElementById('lbimg'),lc=document.getElementById('lbcnt'),pc=document.querySelector('#pgmain .cnt');
+function show(k){{i=(k+n)%n;m.forEach(function(x,j){{x.hidden=j!==i}});th.forEach(function(x,j){{x.classList.toggle('on',j===i)}});if(pc)pc.textContent=(i+1)+' / '+n;if(lb.classList.contains('open')){{li.src=m[i].src;lc.textContent=(i+1)+' / '+n}}}}
+th.forEach(function(b,j){{b.onclick=function(){{show(j)}}}});
+document.querySelectorAll('.prev').forEach(function(b){{b.onclick=function(e){{e.stopPropagation();show(i-1)}}}});document.querySelectorAll('.next').forEach(function(b){{b.onclick=function(e){{e.stopPropagation();show(i+1)}}}});
+document.getElementById('pgmain').addEventListener('click',function(e){{if(e.target.closest('.nv'))return;li.src=m[i].src;lb.classList.add('open');show(i)}});
+function close(){{lb.classList.remove('open')}}document.querySelector('.lbback').onclick=close;lb.addEventListener('click',function(e){{if(e.target===lb)close()}});
+document.addEventListener('keydown',function(e){{if(e.key==='Escape')close();if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1)}});
+var x0=null;[document.getElementById('pgmain'),lb].forEach(function(el){{el.addEventListener('touchstart',function(e){{x0=e.touches[0].clientX}},{{passive:true}});el.addEventListener('touchend',function(e){{if(x0===null)return;var d=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(d)>45)show(d<0?i+1:i-1)}},{{passive:true}})}});
+show(0)}})();
+</script>'''
+    page = shell((f"{name} te koop – gebruikte heftruck | B-Spaansen" if t['hef'] else f"{name} te koop | B-Spaansen"), desc, f"{BASE}/heftruck/{t['slug']}.html", [ld, crumbs], body, t['fotos'][0] if t['fotos'] else None, extra_css=TRUCK_CSS)
     return page
 
 def index_page(ts):
