@@ -617,6 +617,8 @@
     .rev-badge .rb-stars { color:#fbbc04; font-size:24px; letter-spacing:2px; line-height:1; }
     .rev-badge .rb-count { font-size:14px; color:var(--gray-600); text-decoration:underline; text-underline-offset:3px; }
     @media (max-width:480px) { .rev-badge { width:100%; padding:16px 18px 14px; } .rev-badge .rb-logo { height:30px; } }
+    /* Navigatiebalk: altijd dezelfde kleur tijdens scrollen */
+    nav { background:#f4f6f9 !important; opacity:1 !important; transition:none !important; box-shadow:none !important; transform:translateZ(0); will-change:transform; backface-visibility:hidden; -webkit-backface-visibility:hidden; }
     /* Advertentiepagina: navigatiebalk blijft zichtbaar */
     #productPage.product-page { top:var(--navh,74px); z-index:990; }
     .product-topbar { display:none !important; }

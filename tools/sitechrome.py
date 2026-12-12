@@ -4,7 +4,7 @@ WA_GEN = 'https://wa.me/31629061612?text=Hallo%2C%20ik%20heb%20een%20vraag%20ove
 
 CSS = """
 :root{--accent-dark:#d97706;--g100:#f4f6f9;--g200:#e2e8f0;--g400:#94a3b8}
-#navbar{position:fixed;top:0;left:0;right:0;z-index:1000;background:var(--g100);border-bottom:2px solid var(--accent)}
+#navbar{transform:translateZ(0);will-change:transform;backface-visibility:hidden;position:fixed;top:0;left:0;right:0;z-index:1000;background:var(--g100);border-bottom:2px solid var(--accent)}
 body{padding-top:74px}html{scroll-padding-top:84px}
 #navbar .ni{display:flex;align-items:center;padding:10px 24px;max-width:1400px;margin:0 auto}
 #navbar .nlogo img{height:52px;width:auto;display:block}
