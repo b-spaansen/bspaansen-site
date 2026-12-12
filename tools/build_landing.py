@@ -46,7 +46,8 @@ def page(slug, title, desc, h1, h1em, sub, body, faq, sources, ts):
     faq_html = ''
     if faq:
         faq_html = '<h2>Veelgestelde vragen</h2><div class="faq">' + ''.join(f'<h3>{e(q)}</h3><p>{a}</p>' for q, a in faq) + '</div>'
-    src_html = '<p class="srcs">Bronnen: ' + ' · '.join(f'<a href="{u}" target="_blank" rel="noopener">{e(t)}</a>' for t, u in sources) + '. Bedragen zijn indicaties uit de genoemde bron en kunnen per machine verschillen.</p>' if sources else ''
+    sources = [x for x in sources if 'supralift' not in x[1]]
+    src_html = '<p class="srcs">Bronnen: ' + ' · '.join(f'<a href="{u}" target="_blank" rel="noopener">{e(t)}</a>' for t, u in sources) + '</p>' if sources else ''
     cta = f'''<h2>Neem contact op met B-Spaansen</h2><p>B-Spaansen Heftrucks, Schelphorst 22 A1, 1771 SL Wieringerwerf. Open donderdag t/m zondag van 08:00 tot 19:00.</p>
 <div class="btns"><a class="btn wa" href="{wa(f'Hallo, ik heb een vraag via b-spaansen.nl/{slug}.html')}" target="_blank" rel="noopener">WhatsApp</a>
 <a class="btn" href="tel:+31629061612">Bel +31 6 29061612</a><a class="btn" style="background:#e2e8f0" href="/#contact">Contactformulier</a></div>'''
