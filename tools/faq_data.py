@@ -14,7 +14,7 @@ CATS = [
   ("Is een tweedehands heftruck betrouwbaar?",
    "Ja, mits goed onderhouden en goed gekozen. Heftrucks zijn gebouwd voor intensief gebruik en gaan vaak vele jaren mee. Betrouwbaarheid hangt vooral af van onderhoud, gebruiksintensiteit en de kwaliteit van de inspectie voor aankoop. Een bekend merk met goede onderdelenbeschikbaarheid verlaagt het risico.", "", ""),
   ("Wat kost een tweedehands heftruck?",
-   "De prijs verschilt sterk per machine. Merk, bouwjaar, draaiuren, hefvermogen, hefhoogte, aandrijving, accu en onderhoudsstaat bepalen de prijs. Volgens een branche-overzicht van Supralift (2025) liggen gebruikte elektrische trucks grofweg tussen € 5.000 en € 20.000, diesel tussen € 6.000 en € 25.000 en LPG tussen € 4.500 en € 18.000. Dit zijn indicaties, geen vaste prijzen.",
+   "De prijs verschilt sterk per machine. Merk, bouwjaar, draaiuren, hefvermogen, hefhoogte, aandrijving, accu en onderhoudsstaat bepalen de prijs. Over het algemeen liggen gebruikte elektrische trucks grofweg tussen € 5.000 en € 20.000, diesel tussen € 6.000 en € 25.000 en LPG tussen € 4.500 en € 18.000. Dit zijn indicaties, geen vaste prijzen.",
    "De prijs van elke machine van B-Spaansen staat bij de heftruck in de voorraad (prijzen excl. btw). Voor een actuele prijs of een alternatief: vraag het via WhatsApp.", "koop"),
   ("Hoeveel draaiuren mag een gebruikte heftruck hebben?",
    "Er is geen vaste grens. Als vuistregel noemen branche-bronnen onder de ongeveer 5.000 uur als weinig slijtage en boven de 10.000 uur als reden voor een grondige inspectie. Een goed onderhouden machine met veel uren kan beter zijn dan een verwaarloosde machine met weinig uren. Kijk dus naar uren én onderhoud en staat.", "", ""),
@@ -332,7 +332,6 @@ CATS = [
 # Bronnen (alleen wat in het onderzoek is geraadpleegd)
 SOURCES = [
  ("Ondernemersplein (RVO/KVK): Arbeidsmiddelen keuren en machineveiligheid", "https://ondernemersplein.overheid.nl/wetten-en-regels/arbeidsmiddelen-keuren-en-machineveiligheid/"),
- ("Supralift: Wat kost een tweedehands vorkheftruck? (prijsindicaties, 2025)", "https://www.supralift.com/nl/article/wat-kost-een-gebruikte-heftruck-151"),
  ("Stimular: Heftrucks op elektriciteit of LPG (Stichting Natuur en Milieu)", "https://www.stimular.nl/maatregelen/heftrucks-op-elektriciteit-of-lpg"),
  ("Bobcat: When to use diesel or LPG forklifts instead of electric", "https://www.bobcat.com/eu/en/buyers-guides/product-guides/when-to-use-diesel-or-lpg-forklifts-instead-of-electric"),
  ("Stigas: Heftruckinstructie", "https://stigas.nl/heftruckinstructie-het-nederlands"),

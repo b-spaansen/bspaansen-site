@@ -6,7 +6,6 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_voorraad as bv
 e = html.escape
 BASE = bv.BASE
-SUP = "https://www.supralift.com/nl/article/wat-kost-een-gebruikte-heftruck-151"
 OND = "https://ondernemersplein.overheid.nl/wetten-en-regels/arbeidsmiddelen-keuren-en-machineveiligheid/"
 STI = "https://stigas.nl/heftruckinstructie-het-nederlands"
 WA = bv.WA
@@ -46,7 +45,6 @@ def page(slug, title, desc, h1, h1em, sub, body, faq, sources, ts):
     faq_html = ''
     if faq:
         faq_html = '<h2>Veelgestelde vragen</h2><div class="faq">' + ''.join(f'<h3>{e(q)}</h3><p>{a}</p>' for q, a in faq) + '</div>'
-    sources = [x for x in sources if 'supralift' not in x[1]]
     src_html = '<p class="srcs">Bronnen: ' + ' · '.join(f'<a href="{u}" target="_blank" rel="noopener">{e(t)}</a>' for t, u in sources) + '</p>' if sources else ''
     cta = f'''<h2>Neem contact op met B-Spaansen</h2><p>B-Spaansen Heftrucks, Schelphorst 22 A1, 1771 SL Wieringerwerf. Open donderdag t/m zondag van 08:00 tot 19:00.</p>
 <div class="btns"><a class="btn wa" href="{wa(f'Hallo, ik heb een vraag via b-spaansen.nl/{slug}.html')}" target="_blank" rel="noopener">WhatsApp</a>
@@ -77,15 +75,15 @@ def build():
      '<strong>Hefvermogen en hefhoogte:</strong> kies met een veiligheidsmarge en let op het lastzwaartepunt en eventuele attachments.',
      '<strong>Zelf zien en proberen:</strong> bekijk de machine en vraag of je hem kunt zien werken.'])}
 <h2>Wat kost een tweedehands heftruck?</h2>
-<p>De prijs hangt af van merk, bouwjaar, draaiuren, hefvermogen, hefhoogte, aandrijving en onderhoudsstaat. Volgens <a href="{SUP}" target="_blank" rel="noopener">Supralift (2025)</a> liggen gebruikte elektrische heftrucks grofweg tussen € 5.000 en € 20.000, diesel tussen € 6.000 en € 25.000 en LPG tussen € 4.500 en € 18.000. Reken ook op kosten naast de aanschaf, zoals transport, keuring en onderhoud. De prijs van elke machine van B-Spaansen staat bij de machine zelf.</p>
+<p>De prijs hangt af van merk, bouwjaar, draaiuren, hefvermogen, hefhoogte, aandrijving en onderhoudsstaat. Over het algemeen liggen gebruikte elektrische heftrucks grofweg tussen € 5.000 en € 20.000, diesel tussen € 6.000 en € 25.000 en LPG tussen € 4.500 en € 18.000. Reken ook op kosten naast de aanschaf, zoals transport, keuring en onderhoud. De prijs van elke machine van B-Spaansen staat bij de machine zelf.</p>
 <h2>Elektrisch, diesel of LPG?</h2>
 <p>Elektrisch is meestal de keuze voor binnen: schoon, stil en weinig onderhoud. Diesel past bij zwaar werk buiten. LPG zit daartussenin en is inzetbaar binnen en buiten. Twijfel je? Beschrijf je situatie via <a href="{wa('Hallo, ik zoek een heftruck. Mijn situatie: ')}" target="_blank" rel="noopener">WhatsApp</a>, dan denken we mee.</p>
 <h2>Heftruck inruilen bij aankoop</h2><p>Je kunt je huidige heftruck laten meenemen. Lees <a href="/heftruck-verkopen-inruilen.html">hoe verkopen en inruilen werkt</a>.</p>''',
         [('Kan ik een gebruikte heftruck eerst bekijken?', 'Ja. Bij B-Spaansen kan dat op afspraak in Wieringerwerf, open donderdag t/m zondag van 08:00 tot 19:00.'),
-         ('Kan een gebruikte heftruck bezorgd worden?', f'Transport door heel Nederland is bij B-Spaansen bespreekbaar. Volgens <a href="{SUP}" target="_blank" rel="noopener">Supralift</a> kost transport grofweg € 200 tot € 600, afhankelijk van afstand en machine.'),
+         ('Kan een gebruikte heftruck bezorgd worden?', f'Transport door heel Nederland is bij B-Spaansen bespreekbaar. Transport kost grofweg € 200 tot € 600, afhankelijk van afstand en machine.'),
          ('Zijn de prijzen inclusief of exclusief btw?', 'De prijzen op de website van B-Spaansen zijn exclusief btw.'),
          ('Kan ik een specifiek merk of type aanvragen?', 'Ja. Geef je wens door via WhatsApp of het contactformulier, dan kijken we wat er beschikbaar is of komt.')],
-        [('Supralift: wat kost een tweedehands vorkheftruck', SUP)], ts)
+        [], ts)
     # 2. VERKOPEN / INRUILEN
     out['heftruck-verkopen-inruilen'] = page('heftruck-verkopen-inruilen',
         'Heftruck verkopen of inruilen? Eerlijke taxatie | B-Spaansen',
@@ -151,7 +149,7 @@ def build():
 <h2>Nieuw of tweedehands heftruck kopen?</h2>
 <p>Een nieuwe heftruck heeft garantie en de nieuwste techniek, maar kost aanzienlijk meer en verliest in het begin snel waarde. Een <strong>gebruikte heftruck</strong> (occasion) is goedkoper en voor de meeste bedrijven ruim voldoende, zeker bij beperkt of wisselend gebruik. Nieuw loont vooral bij zeer intensief gebruik, bijvoorbeeld meerdere ploegen per dag.</p>
 <h2>Wat kost een tweedehands heftruck?</h2>
-<p>De prijs hangt af van merk, bouwjaar, draaiuren, hefvermogen, hefhoogte, mast, aandrijving, accu en onderhoudsstaat. Volgens <a href="{SUP}" target="_blank" rel="noopener">Supralift (2025)</a> liggen gebruikte elektrische heftrucks grofweg tussen € 5.000 en € 20.000, diesel tussen € 6.000 en € 25.000 en LPG tussen € 4.500 en € 18.000. Dit zijn indicaties, geen vaste prijzen. De prijs van elke heftruck van B-Spaansen staat bij de machine (excl. btw); bij sommige machines staat prijs op aanvraag.</p>
+<p>De prijs hangt af van merk, bouwjaar, draaiuren, hefvermogen, hefhoogte, mast, aandrijving, accu en onderhoudsstaat. Over het algemeen liggen gebruikte elektrische heftrucks grofweg tussen € 5.000 en € 20.000, diesel tussen € 6.000 en € 25.000 en LPG tussen € 4.500 en € 18.000. Dit zijn indicaties, geen vaste prijzen. De prijs van elke heftruck van B-Spaansen staat bij de machine (excl. btw); bij sommige machines staat prijs op aanvraag.</p>
 {stock_cards(ts, 3)}
 <h2>Diesel, LPG of elektrisch: welke aandrijving past bij jou?</h2>
 {li(['<strong>Elektrische heftruck:</strong> standaard voor binnen. Geen uitstoot, stil en weinig onderhoud. Let op de staat en capaciteit van de accu (loodzuur of lithium-ion).',
@@ -175,7 +173,7 @@ def build():
 <p>Wil je een <strong>heftruck verkopen</strong>? B-Spaansen doet <strong>heftruck inkoop</strong>: wij kopen gebruikte heftrucks in, ook oudere machines. Bij de aankoop van een andere heftruck kun je je oude machine <strong>inruilen</strong>. Stuur merk, type, bouwjaar, draaiuren en foto&#39;s via WhatsApp voor een vrijblijvende prijsindicatie. Lees <a href="/heftruck-verkopen-inruilen.html">hoe verkopen en inruilen werkt</a>.</p>
 <h2>Heftruck kopen in Noord-Holland en heel Nederland</h2>
 <p>B-Spaansen zit in Wieringerwerf, goed bereikbaar vanuit onder meer Hoorn, Alkmaar, Schagen, Den Helder, Medemblik en Enkhuizen. Bezichtigen kan op afspraak en transport door heel Nederland is bespreekbaar. Zie ook <a href="/heftruckdealer-noord-holland.html">heftruckdealer Noord-Holland</a> en de <a href="/faq.html">kennisbank met 140+ antwoorden</a>.</p>""",
-        [('Wat kost een tweedehands heftruck?', f'De prijs verschilt sterk per machine. Volgens <a href="{SUP}" target="_blank" rel="noopener">Supralift (2025)</a> liggen gebruikte elektrische trucks grofweg tussen € 5.000 en € 20.000, diesel tussen € 6.000 en € 25.000 en LPG tussen € 4.500 en € 18.000.'),
+        [('Wat kost een tweedehands heftruck?', f'De prijs verschilt sterk per machine. Over het algemeen liggen gebruikte elektrische trucks grofweg tussen € 5.000 en € 20.000, diesel tussen € 6.000 en € 25.000 en LPG tussen € 4.500 en € 18.000.'),
          ('Waar kan ik een gebruikte heftruck kopen?', 'Bij heftruckdealers, op handelsplatforms en bij bedrijven die machines afstoten. Bij B-Spaansen in Wieringerwerf kun je de heftruck op afspraak bekijken.'),
          ('Is een tweedehands heftruck betrouwbaar?', 'Ja, mits goed onderhouden en goed gekozen. Betrouwbaarheid hangt af van onderhoud, gebruiksintensiteit en de inspectie voor aankoop.'),
          ('Wat is beter: diesel, LPG of elektrisch?', 'Elektrisch voor binnen, diesel voor zwaar werk buiten, LPG voor flexibel gebruik binnen en buiten met voldoende ventilatie.'),
@@ -183,7 +181,7 @@ def build():
          ('Koopt B-Spaansen ook heftrucks in?', 'Ja. Stuur merk, type, bouwjaar, draaiuren en foto&#39;s voor een vrijblijvende prijsindicatie.'),
          ('Kan een heftruck worden bezorgd?', 'Transport door heel Nederland is bij B-Spaansen bespreekbaar. Vraag vooraf naar de kosten voor jouw locatie.'),
          ('Zijn de prijzen inclusief of exclusief btw?', 'De prijzen op de website van B-Spaansen zijn exclusief btw.')],
-        [('Supralift: wat kost een tweedehands vorkheftruck', SUP), ('Ondernemersplein: arbeidsmiddelen keuren', OND), ('Stigas: heftruckinstructie', STI)], ts)
+        [('Ondernemersplein: arbeidsmiddelen keuren', OND), ('Stigas: heftruckinstructie', STI)], ts)
     return out
 
 if __name__ == '__main__':
